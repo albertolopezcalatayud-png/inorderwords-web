@@ -4,21 +4,21 @@
 <meta name="google" content="notranslate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Levlup Hub</title>
+<title>In Order Words — Free English practice for ESO &amp; Bachillerato</title>
 <meta name="description" content="Level up your English with free games, a phonetics lab and vocabulary tools built for ESO students &#8212; and anyone learning English from A1 to C2.">
-<link rel="canonical" href="https://albertolopezcalatayud-png.github.io/inorderwords-web/">
+<link rel="canonical" href="https://inorderwords.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inorderwords">
-<meta property="og:title" content="Inorderwords &#8212; Level up your English">
+<meta property="og:title" content="In Order Words &#8212; Level up your English">
 <meta property="og:description" content="Free English-learning games, a phonetics lab and vocabulary tools, from A1 to B1+.">
-<meta property="og:url" content="https://albertolopezcalatayud-png.github.io/inorderwords-web/">
-<meta property="og:image" content="https://albertolopezcalatayud-png.github.io/inorderwords-web/og-image.png">
+<meta property="og:url" content="https://inorderwords.com/">
+<meta property="og:image" content="https://inorderwords.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Inorderwords &#8212; Level up your English">
+<meta name="twitter:title" content="In Order Words &#8212; Level up your English">
 <meta name="twitter:description" content="Free English-learning games, a phonetics lab and vocabulary tools, from A1 to B1+.">
-<meta name="twitter:image" content="https://albertolopezcalatayud-png.github.io/inorderwords-web/og-image.png">
+<meta name="twitter:image" content="https://inorderwords.com/og-image.png">
 <meta name="theme-color" content="#0b0e1a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0e1a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23ffcc66'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -492,13 +492,13 @@
       <div class="cap-label">📖 Word of the day</div>
       <div class="cap-word" id="wordText">worthwhile</div>
       <div class="cap-phon"><span class="cap-ipa" id="wordIpa">/ˌwɜːθˈwaɪl/</span><button type="button" class="cap-speak" id="wordSpeak" title="Listen" aria-label="Listen to the word" hidden>🔊</button></div>
-      <div class="cap-es" id="wordEs">que vale la pena</div>
+      <div class="cap-es" id="wordEs">worth the time or effort you spend on it</div>
       <div class="cap-example" id="wordExample">"Learning irregular verbs is worthwhile in the long run."</div>
     </div>
     <div class="capsule" id="capsuleIdiom" style="--cap-glow:var(--gold)">
       <div class="cap-label">💬 Idiom of the week</div>
       <div class="cap-word" id="idiomText" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><span id="idiomWordTxt">call it a day</span><button type="button" class="cap-speak" id="idiomSpeak" title="Listen" aria-label="Listen to the idiom" hidden>🔊</button></div>
-      <div class="cap-es" id="idiomEs">dejarlo por hoy</div>
+      <div class="cap-es" id="idiomEs">to stop working on something</div>
       <div class="cap-example" id="idiomExample">"We've done enough revision — let's call it a day."</div>
       <a class="cap-link" href="idiom-detective.html" target="_blank" rel="noopener">🕵️ Crack more idioms in Idiom Detective →</a>
     </div>
@@ -1075,48 +1075,222 @@
 
   /* WORD OF THE DAY / IDIOM OF THE WEEK / CULTURE CORNER */
   const WORDS = [
-    { word:"procrastinate", ipa:"/prəˈkræstɪneɪt/", es:"procrastinar / posponer", example:"Stop procrastinating and finish your homework." },
-    { word:"overwhelmed", ipa:"/ˌəʊvəˈwelmd/", es:"agobiado / desbordado", example:"She felt overwhelmed by all the exam revision." },
-    { word:"stubborn", ipa:"/ˈstʌbən/", es:"terco / testarudo", example:"My little brother is too stubborn to admit he's wrong." },
-    { word:"worthwhile", ipa:"/ˌwɜːθˈwaɪl/", es:"que vale la pena", example:"Learning irregular verbs is worthwhile in the long run." },
-    { word:"blend in", ipa:"/ˌblend ˈɪn/", es:"pasar desapercibido / mezclarse", example:"He tried to blend in with the crowd." },
-    { word:"reckon", ipa:"/ˈrekən/", es:"suponer / calcular (coloquial)", example:"I reckon we'll finish the unit by Friday." },
-    { word:"thrilled", ipa:"/θrɪld/", es:"encantado / emocionadísimo", example:"We were thrilled when the team won the final." },
-    { word:"drawback", ipa:"/ˈdrɔːbæk/", es:"inconveniente / desventaja", example:"The only drawback of the plan is the cost." },
-    { word:"straightforward", ipa:"/ˌstreɪtˈfɔːwəd/", es:"sencillo / directo", example:"The instructions were clear and straightforward." },
-    { word:"commute", ipa:"/kəˈmjuːt/", es:"desplazarse al trabajo/instituto", example:"She commutes to school by bus every day." },
-    { word:"blunt", ipa:"/blʌnt/", es:"directo / brusco (al hablar)", example:"He gave a blunt answer that surprised everyone." },
-    { word:"tackle", ipa:"/ˈtækl/", es:"abordar / enfrentarse a", example:"Let's tackle the hardest exercise first." },
-    { word:"outcome", ipa:"/ˈaʊtkʌm/", es:"resultado", example:"Nobody could predict the outcome of the match." },
-    { word:"reluctant", ipa:"/rɪˈlʌktənt/", es:"reacio / poco dispuesto", example:"He was reluctant to speak in front of the class." },
-    { word:"genuine", ipa:"/ˈdʒenjuɪn/", es:"auténtico / sincero", example:"Her apology sounded genuine." },
-    { word:"handy", ipa:"/ˈhændi/", es:"útil / a mano", example:"A bilingual dictionary is handy for this exercise." },
-    { word:"eventually", ipa:"/ɪˈventʃuəli/", es:"finalmente / con el tiempo (not a synonym of 'eventualmente')", example:"She eventually understood the difference between the tenses." },
-    { word:"skeptical", ipa:"/ˈskeptɪkl/", es:"escéptico / desconfiado", example:"I'm skeptical about that shortcut for learning grammar." },
-    { word:"overall", ipa:"/ˌəʊvərˈɔːl/", es:"en general / en conjunto", example:"Overall, the exam went better than expected." },
-    { word:"awkward", ipa:"/ˈɔːkwəd/", es:"incómodo / violento", example:"There was an awkward silence after the question." }
+    { word:"procrastinate", ipa:"/prəˈkræstɪneɪt/", def:"to leave something you should do until later", example:"Stop procrastinating and finish your homework." },
+    { word:"overwhelmed", ipa:"/ˌəʊvəˈwelmd/", def:"feeling that you have too much to deal with", example:"She felt overwhelmed by all the exam revision." },
+    { word:"stubborn", ipa:"/ˈstʌbən/", def:"not willing to change your opinion", example:"My little brother is too stubborn to admit he's wrong." },
+    { word:"worthwhile", ipa:"/ˌwɜːθˈwaɪl/", def:"worth the time or effort you spend on it", example:"Learning irregular verbs is worthwhile in the long run." },
+    { word:"reckon", ipa:"/ˈrekən/", def:"to think or guess (informal)", example:"I reckon we'll finish the unit by Friday." },
+    { word:"thrilled", ipa:"/θrɪld/", def:"extremely happy and excited", example:"We were thrilled when the team won the final." },
+    { word:"drawback", ipa:"/ˈdrɔːbæk/", def:"a disadvantage or problem", example:"The only drawback of the plan is the cost." },
+    { word:"straightforward", ipa:"/ˌstreɪtˈfɔːwəd/", def:"easy to understand or do", example:"The instructions were clear and straightforward." },
+    { word:"commute", ipa:"/kəˈmjuːt/", def:"to travel regularly to school or work", example:"She commutes to school by bus every day." },
+    { word:"blunt", ipa:"/blʌnt/", def:"saying what you think without trying to be polite", example:"He gave a blunt answer that surprised everyone." },
+    { word:"tackle", ipa:"/ˈtækl/", def:"to start dealing with a difficult problem", example:"Let's tackle the hardest exercise first." },
+    { word:"outcome", ipa:"/ˈaʊtkʌm/", def:"the final result of something", example:"Nobody could predict the outcome of the match." },
+    { word:"reluctant", ipa:"/rɪˈlʌktənt/", def:"not wanting to do something", example:"He was reluctant to speak in front of the class." },
+    { word:"genuine", ipa:"/ˈdʒenjuɪn/", def:"real and sincere, not fake", example:"Her apology sounded genuine." },
+    { word:"handy", ipa:"/ˈhændi/", def:"useful and easy to use", example:"A dictionary app is handy for this exercise." },
+    { word:"eventually", ipa:"/ɪˈventʃuəli/", def:"in the end, after a long time", example:"She eventually understood the difference between the tenses." },
+    { word:"sceptical", ipa:"/ˈskeptɪkl/", def:"having doubts that something is true", example:"I'm sceptical about that shortcut for learning grammar." },
+    { word:"overall", ipa:"/ˌəʊvərˈɔːl/", def:"in general, considering everything", example:"Overall, the exam went better than expected." },
+    { word:"awkward", ipa:"/ˈɔːkwəd/", def:"making you feel uncomfortable or embarrassed", example:"There was an awkward silence after the question." },
+    { word:"curious", ipa:"/ˈkjʊəriəs/", def:"wanting to know or learn about something", example:"Cats are curious animals." },
+    { word:"brave", ipa:"/breɪv/", def:"not afraid of danger or difficult situations", example:"The brave firefighter saved the dog." },
+    { word:"lazy", ipa:"/ˈleɪzi/", def:"not wanting to work or make an effort", example:"I feel lazy on Sunday mornings." },
+    { word:"polite", ipa:"/pəˈlaɪt/", def:"having good manners", example:"It's polite to say thank you." },
+    { word:"rude", ipa:"/ruːd/", def:"not polite; showing no respect", example:"It's rude to look at your phone when someone is talking to you." },
+    { word:"cheerful", ipa:"/ˈtʃɪəfl/", def:"happy and positive", example:"Our new neighbour is always cheerful." },
+    { word:"shy", ipa:"/ʃaɪ/", def:"nervous about talking to people you don't know", example:"He was too shy to ask for help." },
+    { word:"generous", ipa:"/ˈdʒenərəs/", def:"happy to give money, time or help to others", example:"My aunt is very generous with her time." },
+    { word:"reliable", ipa:"/rɪˈlaɪəbl/", def:"that you can trust to do what is expected", example:"Lucía is a reliable friend — she's never late." },
+    { word:"hilarious", ipa:"/hɪˈleəriəs/", def:"extremely funny", example:"The film was hilarious — we couldn't stop laughing." },
+    { word:"gorgeous", ipa:"/ˈɡɔːdʒəs/", def:"very beautiful", example:"What a gorgeous sunset!" },
+    { word:"filthy", ipa:"/ˈfɪlθi/", def:"extremely dirty", example:"My football boots were filthy after the match." },
+    { word:"exhausted", ipa:"/ɪɡˈzɔːstɪd/", def:"extremely tired", example:"I was exhausted after the long walk." },
+    { word:"starving", ipa:"/ˈstɑːvɪŋ/", def:"very hungry (informal)", example:"When's lunch? I'm starving!" },
+    { word:"freezing", ipa:"/ˈfriːzɪŋ/", def:"extremely cold", example:"Close the window — it's freezing in here." },
+    { word:"boiling", ipa:"/ˈbɔɪlɪŋ/", def:"extremely hot (informal)", example:"It was boiling on the beach in August." },
+    { word:"tiny", ipa:"/ˈtaɪni/", def:"extremely small", example:"The kitten was tiny when we found it." },
+    { word:"huge", ipa:"/hjuːdʒ/", def:"extremely big", example:"There's a huge spider in the bathroom!" },
+    { word:"crowded", ipa:"/ˈkraʊdɪd/", def:"full of people", example:"The bus was so crowded that I had to stand." },
+    { word:"peaceful", ipa:"/ˈpiːsfl/", def:"quiet and calm", example:"The village is peaceful at night." },
+    { word:"delicious", ipa:"/dɪˈlɪʃəs/", def:"tasting very good", example:"Grandma's paella is delicious." },
+    { word:"disgusting", ipa:"/dɪsˈɡʌstɪŋ/", def:"extremely unpleasant", example:"This milk smells disgusting — it's gone off." },
+    { word:"ancient", ipa:"/ˈeɪnʃənt/", def:"very, very old", example:"We visited an ancient Roman theatre." },
+    { word:"brand-new", ipa:"/ˌbrænd ˈnjuː/", def:"completely new", example:"He came to school on a brand-new bike." },
+    { word:"fair", ipa:"/feə/", def:"treating everyone in the same way", example:"It isn't fair that only some students get extra time." },
+    { word:"strict", ipa:"/strɪkt/", def:"making people follow rules carefully", example:"Our maths teacher is strict but kind." },
+    { word:"confident", ipa:"/ˈkɒnfɪdənt/", def:"sure of yourself and your abilities", example:"She felt confident before the speaking test." },
+    { word:"nervous", ipa:"/ˈnɜːvəs/", def:"worried and a bit afraid", example:"I always get nervous before exams." },
+    { word:"proud", ipa:"/praʊd/", def:"pleased about something you or others have done", example:"My parents were proud of my marks." },
+    { word:"jealous", ipa:"/ˈdʒeləs/", def:"unhappy because someone has something you want", example:"He was jealous of his sister's new phone." },
+    { word:"grateful", ipa:"/ˈɡreɪtfl/", def:"wanting to thank someone", example:"I'm grateful for all your help." },
+    { word:"upset", ipa:"/ʌpˈset/", def:"sad or worried because something bad happened", example:"She was upset when she lost her necklace." },
+    { word:"annoyed", ipa:"/əˈnɔɪd/", def:"a little angry", example:"I get annoyed when people talk during films." },
+    { word:"puzzled", ipa:"/ˈpʌzld/", def:"confused because you don't understand something", example:"He looked puzzled by the question." },
+    { word:"relieved", ipa:"/rɪˈliːvd/", def:"happy because a worry has gone", example:"I was relieved when I found my keys." },
+    { word:"bored", ipa:"/bɔːd/", def:"not interested because nothing is happening", example:"We were bored during the long journey." },
+    { word:"amazed", ipa:"/əˈmeɪzd/", def:"very surprised", example:"I was amazed by the size of the stadium." },
+    { word:"scared", ipa:"/skeəd/", def:"afraid", example:"My little sister is scared of the dark." },
+    { word:"embarrassed", ipa:"/ɪmˈbærəst/", def:"feeling silly in front of other people", example:"I was embarrassed when I fell over in the playground." },
+    { word:"achieve", ipa:"/əˈtʃiːv/", def:"to succeed in doing something after effort", example:"She achieved her goal of running 5 km." },
+    { word:"improve", ipa:"/ɪmˈpruːv/", def:"to get better or make something better", example:"Reading in English will improve your vocabulary." },
+    { word:"avoid", ipa:"/əˈvɔɪd/", def:"to stay away from something", example:"Try to avoid eating too much sugar." },
+    { word:"borrow", ipa:"/ˈbɒrəʊ/", def:"to take something you will give back later", example:"Can I borrow your ruler?" },
+    { word:"lend", ipa:"/lend/", def:"to give something that will be returned to you", example:"Could you lend me a pen?" },
+    { word:"remind", ipa:"/rɪˈmaɪnd/", def:"to help someone remember something", example:"Remind me to buy bread on the way home." },
+    { word:"realise", ipa:"/ˈriːəlaɪz/", def:"to suddenly understand or notice something", example:"I realised I had left my phone at home." },
+    { word:"pretend", ipa:"/prɪˈtend/", def:"to behave as if something is true when it isn't", example:"He pretended to be ill so he could stay at home." },
+    { word:"complain", ipa:"/kəmˈpleɪn/", def:"to say that you are not happy about something", example:"My dad always complains about the traffic." },
+    { word:"persuade", ipa:"/pəˈsweɪd/", def:"to make someone agree to do something", example:"I persuaded my parents to get a dog." },
+    { word:"encourage", ipa:"/ɪnˈkʌrɪdʒ/", def:"to give someone support and confidence", example:"Our coach encourages us to keep trying." },
+    { word:"explore", ipa:"/ɪkˈsplɔː/", def:"to travel around a place to learn about it", example:"We explored the old town on foot." },
+    { word:"share", ipa:"/ʃeə/", def:"to have or use something with other people", example:"Let's share the pizza." },
+    { word:"forgive", ipa:"/fəˈɡɪv/", def:"to stop being angry with someone", example:"Please forgive me — I didn't mean to break it." },
+    { word:"guess", ipa:"/ɡes/", def:"to give an answer without being sure", example:"Guess how old my grandad is!" },
+    { word:"hesitate", ipa:"/ˈhezɪteɪt/", def:"to stop for a moment before doing something", example:"Don't hesitate to ask if you have questions." },
+    { word:"recycle", ipa:"/ˌriːˈsaɪkl/", def:"to treat waste so it can be used again", example:"We recycle all our plastic bottles." },
+    { word:"rescue", ipa:"/ˈreskjuː/", def:"to save someone from danger", example:"The lifeguard rescued a boy from the sea." },
+    { word:"whisper", ipa:"/ˈwɪspə/", def:"to speak very quietly", example:"She whispered the answer to her friend." },
+    { word:"shout", ipa:"/ʃaʊt/", def:"to speak very loudly", example:"Don't shout — I can hear you!" },
+    { word:"stare", ipa:"/steə/", def:"to look at something for a long time", example:"It's rude to stare at people." },
+    { word:"wander", ipa:"/ˈwɒndə/", def:"to walk around slowly without a plan", example:"We wandered around the market all morning." },
+    { word:"decide", ipa:"/dɪˈsaɪd/", def:"to choose after thinking", example:"I can't decide which film to watch." },
+    { word:"deserve", ipa:"/dɪˈzɜːv/", def:"to have earned something because of what you did", example:"You studied hard — you deserve a good mark." },
+    { word:"afford", ipa:"/əˈfɔːd/", def:"to have enough money to buy something", example:"We can't afford a new car this year." },
+    { word:"manage", ipa:"/ˈmænɪdʒ/", def:"to succeed in doing something difficult", example:"I managed to finish the test on time." },
+    { word:"suggest", ipa:"/səˈdʒest/", def:"to give an idea for someone to think about", example:"I suggest we meet at the library." },
+    { word:"apologise", ipa:"/əˈpɒlədʒaɪz/", def:"to say sorry", example:"He apologised for being late." },
+    { word:"argue", ipa:"/ˈɑːɡjuː/", def:"to disagree with someone in an angry way", example:"My brothers argue about the TV remote." },
+    { word:"celebrate", ipa:"/ˈselɪbreɪt/", def:"to do something fun for a special occasion", example:"We celebrated my birthday at the beach." },
+    { word:"chat", ipa:"/tʃæt/", def:"to talk in a friendly, informal way", example:"We chatted for hours after school." },
+    { word:"download", ipa:"/ˌdaʊnˈləʊd/", def:"to copy files from the internet to your device", example:"Download the app to practise at home." },
+    { word:"upload", ipa:"/ˌʌpˈləʊd/", def:"to send files from your device to the internet", example:"She uploaded her video to the class blog." },
+    { word:"screen", ipa:"/skriːn/", def:"the flat part of a phone, computer or TV", example:"Don't sit too close to the screen." },
+    { word:"password", ipa:"/ˈpɑːswɜːd/", def:"a secret word you use to enter an account", example:"Never share your password with anyone." },
+    { word:"battery", ipa:"/ˈbætəri/", def:"the part that gives power to a phone or toy", example:"My phone battery is almost dead." },
+    { word:"charger", ipa:"/ˈtʃɑːdʒə/", def:"a device that puts power into a battery", example:"Have you got a phone charger?" },
+    { word:"timetable", ipa:"/ˈtaɪmteɪbl/", def:"a list of times for classes, buses or trains", example:"Check the timetable — the bus leaves at 8:10." },
+    { word:"homework", ipa:"/ˈhəʊmwɜːk/", def:"school work you do at home", example:"I always do my homework before dinner." },
+    { word:"deadline", ipa:"/ˈdedlaɪn/", def:"the last day or time to finish something", example:"The deadline for the project is Friday." },
+    { word:"mark", ipa:"/mɑːk/", def:"a number or letter that shows how good your work is", example:"I got a good mark in the English test." },
+    { word:"revise", ipa:"/rɪˈvaɪz/", def:"to study again before an exam", example:"I need to revise for tomorrow's test." },
+    { word:"break", ipa:"/breɪk/", def:"a short time to rest between classes", example:"We play football at break." },
+    { word:"canteen", ipa:"/kænˈtiːn/", def:"a place in a school where you can eat", example:"We have lunch in the school canteen." },
+    { word:"uniform", ipa:"/ˈjuːnɪfɔːm/", def:"special clothes that everyone in a group wears", example:"Many British students wear a school uniform." },
+    { word:"headteacher", ipa:"/ˌhedˈtiːtʃə/", def:"the person in charge of a school", example:"The headteacher spoke to us in the hall." },
+    { word:"pencil case", ipa:"/ˈpensl keɪs/", def:"a small bag for pens and pencils", example:"I keep my rubber in my pencil case." },
+    { word:"rubber", ipa:"/ˈrʌbə/", def:"a small object for removing pencil marks (British English)", example:"Can I borrow your rubber?" },
+    { word:"neighbour", ipa:"/ˈneɪbə/", def:"a person who lives next to you", example:"Our neighbour has three cats." },
+    { word:"flat", ipa:"/flæt/", def:"a home on one floor of a building (British English)", example:"We live in a flat on the fourth floor." },
+    { word:"queue", ipa:"/kjuː/", def:"a line of people waiting for something", example:"There was a long queue at the cinema." },
+    { word:"holiday", ipa:"/ˈhɒlədeɪ/", def:"a time when you don't go to school or work", example:"Where are you going on holiday?" },
+    { word:"luggage", ipa:"/ˈlʌɡɪdʒ/", def:"the bags you take when you travel", example:"We had too much luggage for the car." },
+    { word:"souvenir", ipa:"/ˌsuːvəˈnɪə/", def:"something you buy to remember a place", example:"I bought a souvenir for my best friend." },
+    { word:"sightseeing", ipa:"/ˈsaɪtsiːɪŋ/", def:"visiting famous places as a tourist", example:"We went sightseeing in London." },
+    { word:"journey", ipa:"/ˈdʒɜːni/", def:"travelling from one place to another", example:"The journey to Madrid takes four hours." },
+    { word:"weather forecast", ipa:"/ˈweðə ˌfɔːkɑːst/", def:"what the weather will probably be like", example:"The weather forecast says it will rain." },
+    { word:"breeze", ipa:"/briːz/", def:"a light, gentle wind", example:"There's a nice breeze by the sea." },
+    { word:"storm", ipa:"/stɔːm/", def:"very bad weather with strong wind and rain", example:"The storm knocked down several trees." },
+    { word:"fog", ipa:"/fɒɡ/", def:"thick cloud near the ground that's hard to see through", example:"The fog was so thick we couldn't see the road." },
+    { word:"drought", ipa:"/draʊt/", def:"a long time with no rain", example:"The drought killed many crops." },
+    { word:"pollution", ipa:"/pəˈluːʃn/", def:"damage to air, water or land by harmful things", example:"Traffic causes a lot of air pollution." },
+    { word:"wildlife", ipa:"/ˈwaɪldlaɪf/", def:"animals and plants living in nature", example:"The park is full of wildlife." },
+    { word:"endangered", ipa:"/ɪnˈdeɪndʒəd/", def:"at risk of disappearing for ever", example:"Tigers are an endangered species." },
+    { word:"habitat", ipa:"/ˈhæbɪtæt/", def:"the natural home of an animal or plant", example:"The forest is the bear's habitat." },
+    { word:"rubbish", ipa:"/ˈrʌbɪʃ/", def:"things you throw away (British English)", example:"Please put your rubbish in the bin." },
+    { word:"ingredient", ipa:"/ɪnˈɡriːdiənt/", def:"one of the foods you use to make a dish", example:"Flour is the main ingredient of bread." },
+    { word:"recipe", ipa:"/ˈresəpi/", def:"instructions for cooking a dish", example:"Can you give me the recipe for this cake?" },
+    { word:"snack", ipa:"/snæk/", def:"a small amount of food between meals", example:"I have a snack after school." },
+    { word:"healthy", ipa:"/ˈhelθi/", def:"good for your body", example:"Fruit is a healthy snack." },
+    { word:"vegetarian", ipa:"/ˌvedʒəˈteəriən/", def:"a person who doesn't eat meat or fish", example:"My cousin is vegetarian." },
+    { word:"bake", ipa:"/beɪk/", def:"to cook food like bread or cakes in an oven", example:"Let's bake some biscuits." },
+    { word:"crunchy", ipa:"/ˈkrʌntʃi/", def:"hard and making a noise when you bite it", example:"I love crunchy apples." },
+    { word:"spicy", ipa:"/ˈspaɪsi/", def:"with a hot, strong taste", example:"This curry is too spicy for me." },
+    { word:"team", ipa:"/tiːm/", def:"a group of people who play or work together", example:"Our team won the match." },
+    { word:"referee", ipa:"/ˌrefəˈriː/", def:"the person who makes sure players follow the rules", example:"The referee blew the whistle." },
+    { word:"score", ipa:"/skɔː/", def:"to get a goal or point in a game", example:"Omar scored two goals." },
+    { word:"draw", ipa:"/drɔː/", def:"a game where both teams have the same score", example:"The match ended in a draw, 1–1." },
+    { word:"champion", ipa:"/ˈtʃæmpiən/", def:"the winner of a competition", example:"She's the school chess champion." },
+    { word:"fit", ipa:"/fɪt/", def:"healthy and strong because you exercise", example:"Swimming keeps you fit." },
+    { word:"warm up", ipa:"/ˌwɔːm ˈʌp/", def:"to do gentle exercise before sport", example:"Always warm up before you run." },
+    { word:"injury", ipa:"/ˈɪndʒəri/", def:"damage to your body", example:"He can't play because of a knee injury." },
+    { word:"concert", ipa:"/ˈkɒnsət/", def:"a performance of music", example:"We went to a concert in the park." },
+    { word:"lyrics", ipa:"/ˈlɪrɪks/", def:"the words of a song", example:"I know all the lyrics of this song." },
+    { word:"audience", ipa:"/ˈɔːdiəns/", def:"the people who watch a show", example:"The audience clapped for five minutes." },
+    { word:"rehearsal", ipa:"/rɪˈhɜːsl/", def:"a practice before a performance", example:"We have a rehearsal for the school play today." },
+    { word:"plot", ipa:"/plɒt/", def:"the story of a book or film", example:"The plot of the film was very exciting." },
+    { word:"character", ipa:"/ˈkærəktə/", def:"a person in a story", example:"Who is your favourite character in the book?" },
+    { word:"headline", ipa:"/ˈhedlaɪn/", def:"the title of a news story", example:"The headline was about the storm." },
+    { word:"advert", ipa:"/ˈædvɜːt/", def:"a short film or picture that sells something", example:"There are too many adverts on TV." },
+    { word:"invention", ipa:"/ɪnˈvenʃn/", def:"something new that someone has created", example:"The phone is an amazing invention." },
+    { word:"experiment", ipa:"/ɪkˈsperɪmənt/", def:"a scientific test", example:"We did an experiment with magnets." },
+    { word:"discover", ipa:"/dɪˈskʌvə/", def:"to find something for the first time", example:"Scientists discovered a new type of frog." },
+    { word:"goal", ipa:"/ɡəʊl/", def:"something you want to achieve", example:"My goal is to speak English fluently." },
+    { word:"challenge", ipa:"/ˈtʃælɪndʒ/", def:"something difficult that tests you", example:"Learning a new language is a fun challenge." },
+    { word:"mistake", ipa:"/mɪˈsteɪk/", def:"something that is wrong", example:"Everyone makes mistakes — that's how we learn." },
+    { word:"opportunity", ipa:"/ˌɒpəˈtjuːnəti/", def:"a chance to do something good", example:"The exchange is a great opportunity to practise English." },
+    { word:"habit", ipa:"/ˈhæbɪt/", def:"something you do often, without thinking", example:"Reading before bed is a good habit." },
+    { word:"advice", ipa:"/ədˈvaɪs/", def:"an opinion about what someone should do", example:"Can you give me some advice about my essay?" },
+    { word:"knowledge", ipa:"/ˈnɒlɪdʒ/", def:"what you know and understand", example:"Her knowledge of history is amazing." },
+    { word:"patience", ipa:"/ˈpeɪʃns/", def:"the ability to wait calmly", example:"Learning to play the guitar takes patience." },
+    { word:"friendship", ipa:"/ˈfrendʃɪp/", def:"the relationship between friends", example:"Our friendship started in primary school." },
+    { word:"volunteer", ipa:"/ˌvɒlənˈtɪə/", def:"a person who works for free to help others", example:"She's a volunteer at the animal shelter." },
+    { word:"community", ipa:"/kəˈmjuːnəti/", def:"the people who live in an area", example:"The festival brings the community together." },
+    { word:"throughout", ipa:"/θruːˈaʊt/", def:"during the whole time of something", example:"It rained throughout the weekend." },
+    { word:"although", ipa:"/ɔːlˈðəʊ/", def:"used to show a contrast, like 'but'", example:"Although it was cold, we went to the beach." },
+    { word:"meanwhile", ipa:"/ˈmiːnwaɪl/", def:"at the same time as something else", example:"I cooked dinner. Meanwhile, my sister set the table." },
+    { word:"actually", ipa:"/ˈæktʃuəli/", def:"in fact; used to say what is really true", example:"I thought it was hard, but actually it was easy." },
+    { word:"probably", ipa:"/ˈprɒbəbli/", def:"almost certainly", example:"It will probably rain tomorrow." },
+    { word:"hardly", ipa:"/ˈhɑːdli/", def:"almost not", example:"I could hardly hear the teacher." }
   ];
 
   const IDIOMS = [
-    { idiom:"break the ice", es:"romper el hielo", example:"He told a joke to break the ice at the party." },
-    { idiom:"once in a blue moon", es:"de higos a brevas / muy de vez en cuando", example:"We only eat out once in a blue moon." },
-    { idiom:"piece of cake", es:"pan comido / muy fácil", example:"Don't worry, the listening test was a piece of cake." },
-    { idiom:"under the weather", es:"pachucho / con mal cuerpo", example:"I'm feeling a bit under the weather today." },
-    { idiom:"hit the books", es:"ponerse a estudiar", example:"I have to hit the books before the exam." },
-    { idiom:"cost an arm and a leg", es:"costar un ojo de la cara", example:"That trip to London cost an arm and a leg." },
-    { idiom:"speak of the devil", es:"hablando del rey de Roma", example:"Speak of the devil — here comes Alex now!" },
-    { idiom:"the ball is in your court", es:"la decisión es tuya", example:"I've done my part; the ball is in your court now." },
-    { idiom:"on the same page", es:"de acuerdo / en sintonía", example:"Let's make sure we're all on the same page before we start." },
-    { idiom:"a blessing in disguise", es:"una bendición disfrazada de problema", example:"Losing that job was a blessing in disguise." },
-    { idiom:"call it a day", es:"dejarlo por hoy", example:"We've done enough revision — let's call it a day." },
-    { idiom:"get the hang of it", es:"cogerle el truco a algo", example:"Once you get the hang of phrasal verbs, they're easy." },
-    { idiom:"cut corners", es:"hacer las cosas a medias / atajar", example:"Don't cut corners when you're revising for finals." },
-    { idiom:"see eye to eye", es:"estar de acuerdo / ver las cosas igual", example:"We don't always see eye to eye on grammar rules, but we get there." }
+    { idiom:"break the ice", def:"to make people feel relaxed when they first meet", example:"He told a joke to break the ice at the party." },
+    { idiom:"once in a blue moon", def:"very rarely", example:"We only eat out once in a blue moon." },
+    { idiom:"a piece of cake", def:"very easy", example:"Don't worry, the listening test was a piece of cake." },
+    { idiom:"under the weather", def:"feeling a bit ill", example:"I'm feeling a bit under the weather today." },
+    { idiom:"hit the books", def:"to start studying hard", example:"I have to hit the books before the exam." },
+    { idiom:"cost an arm and a leg", def:"to be very expensive", example:"That trip to London cost an arm and a leg." },
+    { idiom:"speak of the devil", def:"said when the person you are talking about appears", example:"Speak of the devil — here comes Alex now!" },
+    { idiom:"the ball is in your court", def:"it's your turn to decide or act", example:"I've done my part; the ball is in your court now." },
+    { idiom:"on the same page", def:"agreeing and understanding the same thing", example:"Let's make sure we're all on the same page before we start." },
+    { idiom:"a blessing in disguise", def:"something bad that turns out to be good", example:"Missing the bus was a blessing in disguise — I met an old friend." },
+    { idiom:"call it a day", def:"to stop working on something", example:"We've done enough revision — let's call it a day." },
+    { idiom:"get the hang of it", def:"to learn how to do something", example:"Once you get the hang of phrasal verbs, they're easy." },
+    { idiom:"cut corners", def:"to do something badly to save time or money", example:"Don't cut corners when you're revising for exams." },
+    { idiom:"see eye to eye", def:"to agree with someone", example:"We don't always see eye to eye, but we're still friends." },
+    { idiom:"over the moon", def:"extremely happy", example:"She was over the moon with her exam results." },
+    { idiom:"in hot water", def:"in trouble", example:"He's in hot water for forgetting his homework again." },
+    { idiom:"let the cat out of the bag", def:"to tell a secret by mistake", example:"Who let the cat out of the bag about the surprise party?" },
+    { idiom:"by heart", def:"from memory", example:"I know the poem by heart." },
+    { idiom:"keep an eye on", def:"to watch or look after something", example:"Can you keep an eye on my bag for a minute?" },
+    { idiom:"on cloud nine", def:"extremely happy", example:"He's been on cloud nine since he joined the team." },
+    { idiom:"hit the sack", def:"to go to bed", example:"I'm exhausted — I'm going to hit the sack." },
+    { idiom:"a storm in a teacup", def:"a lot of anger about something unimportant", example:"Their argument was just a storm in a teacup." },
+    { idiom:"pull someone's leg", def:"to joke with someone by telling them something untrue", example:"Relax, I'm only pulling your leg!" },
+    { idiom:"in the same boat", def:"in the same difficult situation", example:"We all have three exams this week — we're in the same boat." },
+    { idiom:"better late than never", def:"it's better to do something late than not at all", example:"You finished the project? Better late than never!" },
+    { idiom:"practice makes perfect", def:"you get better by doing something many times", example:"Keep speaking English — practice makes perfect." },
+    { idiom:"when pigs fly", def:"something that will never happen", example:"My brother will tidy his room when pigs fly." },
+    { idiom:"the last straw", def:"the final problem that makes you lose patience", example:"Losing my keys was the last straw — what a day!" },
+    { idiom:"go the extra mile", def:"to do more than people expect", example:"Our teacher always goes the extra mile to help us." },
+    { idiom:"keep your chin up", def:"stay positive in a difficult situation", example:"Keep your chin up — you'll do better next time." },
+    { idiom:"easier said than done", def:"easy to talk about but hard to do", example:"Getting up at 6 a.m. is easier said than done." },
+    { idiom:"it's not rocket science", def:"it's not difficult to understand", example:"Don't worry about the exam — it's not rocket science." },
+    { idiom:"bite off more than you can chew", def:"to try to do too much", example:"I joined five clubs — I bit off more than I could chew." },
+    { idiom:"every cloud has a silver lining", def:"there's something good in every bad situation", example:"I broke my leg, but I read ten books. Every cloud has a silver lining!" },
+    { idiom:"in a nutshell", def:"in a few words", example:"In a nutshell, the film is about friendship." },
+    { idiom:"time flies", def:"time passes very quickly", example:"Time flies when you're having fun." },
+    { idiom:"learn the ropes", def:"to learn how to do a job or activity", example:"It took me a week to learn the ropes at the new club." },
+    { idiom:"break a leg", def:"good luck (said before a performance)", example:"Break a leg in the school play tonight!" },
+    { idiom:"on the tip of my tongue", def:"almost remembered", example:"Her name is on the tip of my tongue." },
+    { idiom:"the early bird catches the worm", def:"people who start early have an advantage", example:"Get to the sale early — the early bird catches the worm!" }
   ];
 
   const CULTURE_FACTS = [
     "The idiom \"break a leg\" (said to wish someone luck before a performance) comes from theatre superstition — actors avoid saying \"good luck\" directly.",
-    "Many everyday English phrases come from sailing: \"know the ropes\", \"batten down the hatches\", and \"on the same boat\" all started as sailor slang.",
+    "Many everyday English phrases come from sailing: \"learn the ropes\", \"take a different tack\" and \"batten down the hatches\" all started as sailor slang.",
     "The Beatles popularised loads of casual British expressions worldwide — songs are a great (and fun) way to pick up natural rhythm and pronunciation.",
     "British and American English disagree on hundreds of everyday words: <b>lift/elevator</b>, <b>flat/apartment</b>, <b>queue/line</b> — both are correct English.",
     "Shakespeare is credited with inventing or popularising over 1,700 English words still used today, including \"eyeball\", \"lonely\" and \"swagger\".",
@@ -1124,7 +1298,27 @@
     "In sitcoms and films, subtitles in the original English (not dubbed) are one of the fastest ways to train your ear for real, spoken English.",
     "English borrowed the word \"robot\" from Czech, \"ketchup\" from Chinese, and \"avatar\" from Sanskrit — it's a famously \"thieving\" language.",
     "The Oxford English Dictionary adds new words every year — recent additions have come from gaming, social media and even memes.",
-    "Podcasts and audiobooks at 0.75x–0.9x speed are a solid trick for training your ear before jumping to native listening speed."
+    "Podcasts and audiobooks at 0.75x–0.9x speed are a solid trick for training your ear before jumping to native listening speed.",
+    "English has more than 170,000 words in current use, but you only need about 3,000 to understand most everyday conversations.",
+    "The most common letter in English is <b>e</b>, and the most common word is <b>the</b>.",
+    "\"Goodbye\" comes from the old phrase \"God be with ye\", which people shortened over hundreds of years.",
+    "The sentence <b>\"The quick brown fox jumps over the lazy dog\"</b> uses every letter of the alphabet.",
+    "In British English you say <b>autumn</b>, <b>holiday</b> and <b>mobile phone</b>; in American English, <b>fall</b>, <b>vacation</b> and <b>cell phone</b>.",
+    "The word \"alphabet\" comes from the first two letters of the Greek alphabet: <b>alpha</b> and <b>beta</b>.",
+    "English is an official language in more than 50 countries, from Australia to Nigeria and Canada.",
+    "\"Bookkeeper\" is one of the few English words with three pairs of double letters in a row.",
+    "English spelling is tricky because the language took words from Latin, French, Greek, Norse and many others.",
+    "The longest word in most English dictionaries is \"pneumonoultramicroscopicsilicovolcanoconiosis\", a lung disease.",
+    "Many English words come from Spanish: <b>mosquito</b>, <b>patio</b>, <b>tornado</b>, <b>chocolate</b> and <b>tomato</b> are just a few.",
+    "The letter <b>j</b> was the last letter added to the English alphabet.",
+    "In English, the day starts with \"Good morning\", but \"Good night\" is only for saying goodbye or going to bed — never for saying hello.",
+    "\"Silent letters\" are everywhere in English: the k in <b>knife</b>, the w in <b>write</b> and the b in <b>climb</b>.",
+    "Phrasal verbs like <b>give up</b> or <b>look after</b> are very common in spoken English — native speakers use them all the time.",
+    "The word \"emoji\" comes from Japanese, but it entered the Oxford English Dictionary in 2013.",
+    "Words like <b>brunch</b> (breakfast + lunch) and <b>smog</b> (smoke + fog) are called blends.",
+    "The shortest complete sentence in English is \"Go.\" — the subject \"you\" is understood.",
+    "English has no official academy that controls the language — dictionaries just record how people speak and write.",
+    "Watching a series in English with English subtitles helps you connect sounds with spelling."
   ];
 
   function dayOfYear(d){
@@ -1149,7 +1343,7 @@
 
     document.getElementById('wordText').textContent = w.word;
     document.getElementById('wordIpa').textContent = w.ipa || '';
-    document.getElementById('wordEs').textContent = w.es;
+    document.getElementById('wordEs').textContent = w.def;
     document.getElementById('wordExample').textContent = `"${w.example}"`;
 
     if('speechSynthesis' in window){
@@ -1181,7 +1375,7 @@
     }
 
     document.getElementById('idiomWordTxt').textContent = i.idiom;
-    document.getElementById('idiomEs').textContent = i.es;
+    document.getElementById('idiomEs').textContent = i.def;
     document.getElementById('idiomExample').textContent = `"${i.example}"`;
 
     document.getElementById('cultureFact').innerHTML = f;

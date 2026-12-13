@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /class-results.html
+
+Sitemap: https://inorderwords.com/sitemap.xml
