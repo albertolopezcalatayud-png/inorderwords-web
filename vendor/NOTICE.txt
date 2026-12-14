@@ -1,0 +1,4 @@
+Third-party files used by Word Hunt (word-hunt.html):
+- tf.min.js: TensorFlow.js 4.22.0 (Apache License 2.0), https://github.com/tensorflow/tfjs
+- coco-ssd.min.js: @tensorflow-models/coco-ssd 2.2.3 (Apache License 2.0)
+- ../models/coco-ssd/: COCO-SSD MobileNet v2 weights, TensorFlow model garden (Apache License 2.0)
