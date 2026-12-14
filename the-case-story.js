@@ -5,12 +5,12 @@ window.CASE_CONFIG = {
   // chapter n opens when BOTH: the date has arrived AND the class has this much XP since `start`
   open: [
     { date: "2026-12-15", xp: 0 },
-    { date: "2026-12-18", xp: 600 },
-    { date: "2026-12-22", xp: 1500 },
-    { date: "2026-12-29", xp: 2500 },
-    { date: "2027-01-08", xp: 3500 },
-    { date: "2027-01-12", xp: 4500 },   // chapter 6 = make your accusation
-    { date: "2027-01-19", xp: 5500 }    // chapter 7 = the solution
+    { date: "2026-12-18", xp: 300 },
+    { date: "2026-12-22", xp: 1000 },
+    { date: "2026-12-29", xp: 2000 },
+    { date: "2027-01-08", xp: 3000 },
+    { date: "2027-01-12", xp: 4000 },   // chapter 6 = make your accusation
+    { date: "2027-01-19", xp: 0 }       // chapter 7 = the solution: opens for every class on its date
   ],
   quizXP: 50,       // XP for each chapter quiz answered 3/3 (sent once per chapter)
   accuseXP: 300     // XP for solving the case
