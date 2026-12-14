@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<script src="iow-audio-fix.js"></script>
+<meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Hunt — In Order Words</title>
+<meta name="description" content="Point your phone at things around you. The camera finds them, tells you the English word, and you say it to catch it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="In Order Words">
+<meta property="og:title" content="Word Hunt — catch English words with your camera">
+<meta property="og:description" content="Point, listen, say it, catch it. The image never leaves your phone.">
+<meta property="og:url" content="https://inorderwords.com/word-hunt.html">
+<meta property="og:image" content="https://inorderwords.com/og-image.png">
+<meta name="theme-color" content="#0b0e1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0e1a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%93%B7%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://inorderwords.com/word-hunt.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#0b0e1a; --panel:#12172c; --panel2:#161c36; --line:rgba(255,255,255,.09); --text:#f4f2ec; --sub:#9aa1ba; --gold:#ffcc66; --ok:#2dd4bf; --bad:#ff5c7a; --hunt:#7cf29c; }
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:var(--bg); color:var(--text); font-family:'Manrope',system-ui,sans-serif; min-height:100%;}
+body{padding:14px 16px 60px; display:flex; justify-content:center;}
+.wrap{width:100%; max-width:640px; display:flex; flex-direction:column; gap:14px;}
+h1,h2{font-family:'Unbounded',sans-serif; text-wrap:balance;}
+button{font:inherit; cursor:pointer;}
+.top{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.home{text-decoration:none; font-size:22px;}
+.brand{font-family:'Unbounded'; font-weight:800; font-size:13px; letter-spacing:.08em; color:var(--sub); text-transform:uppercase;}
+.spacer{flex:1;}
+.hero{border-radius:22px; padding:22px; background:radial-gradient(110% 90% at 100% 0%, rgba(124,242,156,.18), transparent 60%), linear-gradient(160deg,#16203c,#0f1328); border:1px solid var(--line);}
+.hero h1{font-size:clamp(28px,8vw,44px); line-height:1.05; margin-bottom:8px;}
+.hero h1 span{color:var(--hunt);}
+.hero p{color:#cfd3e4; line-height:1.5; max-width:50ch;}
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px;}
+.steps div{background:rgba(255,255,255,.05); border-radius:12px; padding:10px 6px; text-align:center; font-size:12px; font-weight:700; color:#dfe3f2;}
+.steps div b{display:block; font-size:22px; margin-bottom:2px;}
+.privacy{font-size:12.5px; color:var(--sub); margin-top:12px;}
+.btns{display:flex; gap:10px; flex-wrap:wrap;}
+.btn{border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--text); border-radius:14px; padding:13px 18px; font-weight:800;}
+.btn.go{background:var(--hunt); color:#05220e; border-color:transparent;}
+.btn.gold{background:var(--gold); color:#1a1300; border-color:transparent;}
+.btn:disabled{opacity:.5;}
+.panel{background:linear-gradient(135deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:18px; padding:16px;}
+.panel h2{font-size:14px; letter-spacing:.05em; margin-bottom:10px;}
+.muted{color:var(--sub); font-size:13px; line-height:1.45;}
+/* camera */
+.cam{display:none; position:relative; border-radius:20px; overflow:hidden; background:#000; aspect-ratio:3/4; max-height:70vh; width:100%;}
+.cam.on{display:block;}
+.cam video,.cam canvas,.cam img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+.cam .hud{position:absolute; left:10px; right:10px; top:10px; display:flex; justify-content:space-between; gap:8px; pointer-events:none;}
+.pill{background:rgba(0,0,0,.6); border-radius:99px; padding:6px 12px; font-weight:800; font-size:13px; backdrop-filter:blur(4px);}
+.pill.timer{color:var(--gold); font-variant-numeric:tabular-nums;}
+.cam .loading{position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:20px; background:rgba(11,14,26,.85); font-weight:700;}
+.cam .loading small{display:block; color:var(--sub); font-weight:500; margin-top:6px;}
+.spin{width:44px; height:44px; border-radius:50%; border:4px solid rgba(255,255,255,.15); border-top-color:var(--hunt); animation:sp 1s linear infinite; margin:0 auto 12px;}
+@keyframes sp{to{transform:rotate(360deg)}}
+.card{position:absolute; left:10px; right:10px; bottom:10px; background:rgba(14,18,36,.94); border:2px solid var(--hunt); border-radius:18px; padding:14px; display:none;}
+.card.on{display:block; animation:pop .25s ease-out;}
+@keyframes pop{from{transform:translateY(20px); opacity:0}}
+.card .w{font-family:'Unbounded'; font-weight:900; font-size:28px; display:flex; align-items:center; gap:10px;}
+.card .w .em{font-size:34px;}
+.card .ex{color:#cfd3e4; font-size:14px; margin:4px 0 10px;}
+.card .row{display:flex; gap:8px; flex-wrap:wrap;}
+.card .row .btn{padding:10px 14px; font-size:14px;}
+.card .heard{font-size:13px; margin-top:8px; min-height:18px; color:var(--sub);}
+.card .heard.ok{color:var(--hunt); font-weight:800;}
+.card .heard.no{color:var(--bad); font-weight:700;}
+.mission{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;}
+.mission span{background:rgba(255,255,255,.07); border-radius:99px; padding:5px 10px; font-size:13px; font-weight:700;}
+.mission span.got{background:rgba(124,242,156,.2); color:var(--hunt); text-decoration:line-through;}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:8px;}
+.it{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:10px 6px; text-align:center; font-size:12.5px; font-weight:700; color:#5c6380;}
+.it b{display:block; font-size:26px; filter:grayscale(1) opacity(.35); margin-bottom:4px;}
+.it.got{color:var(--text); border-color:rgba(124,242,156,.5); background:rgba(124,242,156,.08);}
+.it.got b{filter:none;}
+.count{color:var(--hunt); font-variant-numeric:tabular-nums;}
+.flash{position:fixed; inset:0; pointer-events:none; background:rgba(124,242,156,.25); opacity:0; transition:opacity .4s;}
+.flash.on{opacity:1; transition:none;}
+.hide{display:none !important;}
+@media (prefers-reduced-motion: reduce){ .spin{animation:none;} .card.on{animation:none;} }
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="index.html" title="Back to home" aria-label="Back to home">🏠</a>
+    <span class="brand">In Order Words · Word Hunt</span>
+    <span class="spacer"></span>
+    <div id="iowId"></div>
+  </div>
+
+  <section class="hero" id="intro">
+    <h1>Word <span>Hunt</span> 📷</h1>
+    <p>Point your phone at things around you — in your kitchen, your bedroom, the street. The camera finds them and tells you the English word. <b>Say it</b> to catch it!</p>
+    <div class="steps"><div><b>📷</b>Point</div><div><b>👂</b>Listen</div><div><b>🎤</b>Say it</div><div><b>✅</b>Catch it</div></div>
+    <div class="btns" style="margin-top:16px">
+      <button class="btn go" id="free">📷 Free hunt</button>
+      <button class="btn gold" id="mission">⏱️ Mission: 3 things, 3 minutes</button>
+    </div>
+    <p class="privacy">🔒 The camera image never leaves your phone: the AI works inside your browser. The first time, it downloads the AI brain (about 18 MB) — use Wi-Fi if you can.</p>
+  </section>
+
+  <div class="cam" id="cam">
+    <video id="video" playsinline muted autoplay></video>
+    <img id="still" class="hide" alt="Your photo">
+    <canvas id="overlay"></canvas>
+    <div class="hud"><span class="pill" id="hudLeft">🔎 Looking…</span><span class="pill timer hide" id="timer">3:00</span></div>
+    <div class="loading" id="loading"><div><div class="spin"></div><span id="loadMsg">Waking up the AI…</span><small id="loadSub">This takes a few seconds the first time.</small></div></div>
+    <div class="card" id="card">
+      <div class="w"><span class="em" id="cEm"></span><span id="cWord"></span></div>
+      <div class="ex" id="cEx"></div>
+      <div class="row">
+        <button class="btn" id="cListen">🔊 Listen</button>
+        <button class="btn go" id="cSay">🎤 Say it</button>
+        <button class="btn" id="cSkip">Next ›</button>
+      </div>
+      <div class="heard" id="cHeard"></div>
+    </div>
+  </div>
+
+  <div class="btns hide" id="camBtns">
+    <button class="btn" id="stop">⏹ Stop</button>
+    <label class="btn" id="photoBtn">🖼️ Use a photo<input type="file" accept="image/*" capture="environment" id="photo" hidden></label>
+  </div>
+
+  <section class="panel hide" id="missionBox">
+    <h2>⏱️ YOUR MISSION</h2>
+    <div class="muted">Find these things and say their names:</div>
+    <div class="mission" id="missionList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>🗃️ YOUR COLLECTION · <span class="count" id="count">0</span></h2>
+    <div class="grid" id="grid"></div>
+    <p class="muted" style="margin-top:10px">Catch new words to earn XP for your class (10 XP each).</p>
+  </section>
+  <section class="panel" id="avBox"><h2>🧑‍🚀 YOUR AVATAR</h2></section>
+</div>
+
+<script src="class-sync.js"></script>
+<script>
+/* Word list: what the AI can see (COCO classes) → the English word we teach. */
+var WORDS = {
+  'cup':['cup','☕','I drink tea from a cup.'], 'bottle':['bottle','🍼','There is water in the bottle.'], 'wine glass':['glass','🥛','Can I have a glass of water?'],
+  'fork':['fork','🍴','You eat pasta with a fork.'], 'knife':['knife','🔪','Be careful with that knife!'], 'spoon':['spoon','🥄','I need a spoon for my soup.'],
+  'bowl':['bowl','🥣','I have cereal in a bowl.'], 'banana':['banana','🍌','Monkeys love bananas.'], 'apple':['apple','🍎','An apple a day keeps the doctor away.'],
+  'orange':['orange','🍊','Oranges are full of vitamin C.'], 'sandwich':['sandwich','🥪','I have a cheese sandwich for lunch.'], 'broccoli':['broccoli','🥦','Broccoli is a green vegetable.'],
+  'carrot':['carrot','🥕','Rabbits eat carrots.'], 'pizza':['pizza','🍕','Let\'s order a pizza!'], 'donut':['doughnut','🍩','This doughnut is very sweet.'],
+  'cake':['cake','🎂','We made a birthday cake.'], 'hot dog':['hot dog','🌭','He ate a hot dog at the match.'],
+  'chair':['chair','🪑','Sit on the chair, please.'], 'couch':['sofa','🛋️','We watch films on the sofa.'], 'bed':['bed','🛏️','I go to bed at ten.'],
+  'dining table':['table','🍽️','Dinner is on the table.'], 'toilet':['toilet','🚽','Where is the toilet, please?'], 'potted plant':['plant','🪴','Don\'t forget to water the plant.'],
+  'tv':['TV','📺','There\'s a good film on TV tonight.'], 'laptop':['laptop','💻','I do my homework on my laptop.'], 'mouse':['mouse','🖱️','Click with the mouse.'],
+  'remote':['remote control','🎛️','Where is the remote control?'], 'keyboard':['keyboard','⌨️','Type your name on the keyboard.'], 'cell phone':['mobile phone','📱','Put your mobile phone in your bag.'],
+  'microwave':['microwave','📦','Heat the milk in the microwave.'], 'oven':['oven','🔥','The pizza is in the oven.'], 'toaster':['toaster','🍞','Put the bread in the toaster.'],
+  'sink':['sink','🚰','Wash your hands in the sink.'], 'refrigerator':['fridge','🧊','The milk is in the fridge.'], 'book':['book','📘','I\'m reading a great book.'],
+  'clock':['clock','🕰️','The clock says it\'s eight o\'clock.'], 'vase':['vase','🏺','There are flowers in the vase.'], 'scissors':['scissors','✂️','Cut the paper with scissors.'],
+  'teddy bear':['teddy bear','🧸','My little sister sleeps with a teddy bear.'], 'hair drier':['hairdryer','💨','I dry my hair with a hairdryer.'], 'toothbrush':['toothbrush','🪥','Brush your teeth with a toothbrush.'],
+  'backpack':['backpack','🎒','My backpack is full of books.'], 'umbrella':['umbrella','☂️','Take an umbrella — it\'s raining.'], 'handbag':['handbag','👜','Mum\'s keys are in her handbag.'],
+  'tie':['tie','👔','He wears a tie to work.'], 'suitcase':['suitcase','🧳','Pack your suitcase for the holiday.'], 'sports ball':['ball','⚽','Kick the ball!'],
+  'cat':['cat','🐱','The cat is sleeping.'], 'dog':['dog','🐶','My dog loves walks.'], 'bird':['bird','🐦','A bird is singing.'],
+  'bicycle':['bike','🚲','I ride my bike to school.'], 'car':['car','🚗','Dad parks the car.'], 'motorcycle':['motorbike','🏍️','The motorbike is very fast.'],
+  'bus':['bus','🚌','I take the bus to school.'], 'truck':['lorry','🚚','A big lorry is in the street.'], 'traffic light':['traffic lights','🚦','Stop at the traffic lights.'],
+  'bench':['bench','🪑','Let\'s sit on the bench in the park.'], 'skateboard':['skateboard','🛹','She can do tricks on her skateboard.'], 'kite':['kite','🪁','We fly a kite on the beach.'],
+  'frisbee':['frisbee','🥏','Throw the frisbee to the dog!'], 'tennis racket':['tennis racket','🎾','I need a new tennis racket.'], 'baseball bat':['bat','🏏','Hit the ball with the bat.']
+};
+var KEYS = Object.keys(WORDS);
+var MISSION_POOL = ['cup','bottle','fork','spoon','bowl','chair','bed','book','cell phone','laptop','keyboard','mouse','remote','clock','scissors','backpack','toothbrush','tv','couch','dining table','potted plant','banana','apple','orange','sink','refrigerator','umbrella','teddy bear','vase','microwave','oven','toilet'];
+var ST_KEY = 'iowWordHunt';
+function load(){ try{ return JSON.parse(localStorage.getItem(ST_KEY) || '{}'); }catch(e){ return {}; } }
+function save(s){ try{ localStorage.setItem(ST_KEY, JSON.stringify(s)); }catch(e){} }
+var store = load(); store.got = store.got || {};
+var $ = function(id){ return document.getElementById(id); };
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+if(window.IOW) IOW.mountIdentity($('iowId')); if(window.IOW && IOW.mountAvatarPicker) IOW.mountAvatarPicker(document.getElementById('avBox'));
+
+function renderGrid(){
+  $('grid').innerHTML = KEYS.map(function(k){ var w = WORDS[k], got = store.got[k]; return '<div class="it' + (got ? ' got' : '') + '"><b>' + w[1] + '</b>' + (got ? esc(w[0]) : '???') + '</div>'; }).join('');
+  $('count').textContent = Object.keys(store.got).length + ' / ' + KEYS.length;
+}
+renderGrid();
+
+/* ---------- speech ---------- */
+var voice = null;
+function pickVoice(){ try{ var vs = speechSynthesis.getVoices(); voice = vs.find(function(v){ return /en[-_]GB/i.test(v.lang); }) || vs.find(function(v){ return /^en/i.test(v.lang); }) || null; }catch(e){} }
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(t, rate){ try{ speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if(voice) u.voice = voice; u.rate = rate || 0.9; speechSynthesis.speak(u); }catch(e){} }
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function norm(t){ return String(t).toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function matches(heard, word){
+  var h = ' ' + norm(heard) + ' ', w = norm(word);
+  if(h.indexOf(' ' + w + ' ') > -1) return true;
+  var head = w.split(' ').pop();               // "mobile phone" → "phone", "remote control" → "control"
+  if(w.indexOf(' ') > -1 && h.indexOf(' ' + head + ' ') > -1) return true;
+  if(h.indexOf(' ' + w.replace(/ /g, '') + ' ') > -1) return true;  // "hotdog"
+  return h.indexOf(' ' + w + 's ') > -1;         // plural
+}
+function listenFor(word, cb){
+  if(!SR){ cb(null); return; }
+  var r = new SR(); r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 5;
+  var done = false;
+  r.onresult = function(e){ done = true; var alts = []; for(var i = 0; i < e.results[0].length; i++) alts.push(e.results[0][i].transcript); cb(alts.some(function(a){ return matches(a, word); }), alts[0] || ''); };
+  r.onerror = function(e){ if(!done){ done = true; cb(false, '', e.error); } };
+  r.onend = function(){ if(!done){ done = true; cb(false, ''); } };
+  try{ r.start(); }catch(e){ cb(false, ''); }
+}
+
+/* ---------- AI model ---------- */
+var model = null, modelPromise = null;
+function loadScript(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+function getModel(){
+  if(modelPromise) return modelPromise;
+  $('loadMsg').textContent = 'Downloading the AI brain…'; $('loadSub').textContent = 'About 18 MB the first time, then it\'s saved.';
+  modelPromise = loadScript('vendor/tf.min.js').then(function(){ return loadScript('vendor/coco-ssd.min.js'); })
+    .then(function(){ return cocoSsd.load({base:'mobilenet_v2', modelUrl:'models/coco-ssd/model.json'}); })
+    .then(function(m){ model = m; return m; });
+  modelPromise.catch(function(){ modelPromise = null; });
+  return modelPromise;
+}
+
+/* ---------- game state ---------- */
+var mode = 'free', mission = [], missionGot = {}, timerId = null, endAt = 0, sessionXP = 0, sessionNew = 0;
+var stream = null, running = false, paused = false, current = null, lastSeen = {};
+
+function showCam(on){ $('cam').classList.toggle('on', on); $('camBtns').classList.toggle('hide', !on); $('intro').classList.toggle('hide', on); }
+function start(m){
+  mode = m; sessionXP = 0; sessionNew = 0; missionGot = {}; lastSeen = {};
+  if(mode === 'mission'){
+    var pool = MISSION_POOL.slice().sort(function(){ return Math.random() - .5; }); mission = pool.slice(0, 3);
+    $('missionBox').classList.remove('hide'); renderMission();
+  } else { $('missionBox').classList.add('hide'); mission = []; }
+  showCam(true); $('loading').classList.remove('hide'); $('card').classList.remove('on');
+  try{ $('cam').scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+  var go = function(){ if(window.IOW) IOW.ensureIdentity(function(){ begin(); }); else begin(); };
+  go();
+}
+function begin(){
+  Promise.all([getModel(), openCamera()]).then(function(r){
+    $('loading').classList.add('hide');
+    if(!r[1]){ $('hudLeft').textContent = '📷 No camera — use a photo'; return; }
+    running = true; paused = false; loop();
+    if(mode === 'mission') startTimer();
+  }).catch(function(e){
+    $('loadMsg').textContent = 'The AI couldn\'t load.'; $('loadSub').textContent = 'Check your internet connection and try again.';
+  });
+}
+function openCamera(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(false);
+  $('loadMsg').textContent = 'Allow the camera to start hunting…';
+  return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:960}}, audio:false}).then(function(s){
+    stream = s; var v = $('video'); v.srcObject = s; $('still').classList.add('hide'); v.classList.remove('hide');
+    return new Promise(function(res){ v.onloadedmetadata = function(){ v.play().catch(function(){}); res(true); }; });
+  }).catch(function(){ return false; });
+}
+function stopAll(){
+  running = false; clearInterval(timerId); timerId = null; $('timer').classList.add('hide');
+  if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+  showCam(false); $('missionBox').classList.add('hide');
+  finishSession();
+}
+function finishSession(){
+  if(sessionXP > 0 && window.IOW){ IOW.postScore('Word Hunt', sessionXP, {correct:sessionNew, wrong:0, unit:mode}); }
+  sessionXP = 0; sessionNew = 0;
+}
+
+/* ---------- detection loop ---------- */
+var busy = false;
+function loop(){
+  if(!running) return;
+  if(!paused && !busy && model){
+    var v = $('video');
+    if(v.readyState >= 2){
+      busy = true;
+      model.detect(v, 6, 0.55).then(function(preds){ busy = false; draw(preds, v); pick(preds); }).catch(function(){ busy = false; });
+    }
+  }
+  setTimeout(loop, 350);
+}
+function draw(preds, src){
+  var c = $('overlay'), box = $('cam').getBoundingClientRect();
+  c.width = box.width * devicePixelRatio; c.height = box.height * devicePixelRatio;
+  var ctx = c.getContext('2d'); ctx.clearRect(0, 0, c.width, c.height);
+  var sw = src.videoWidth || src.naturalWidth, sh = src.videoHeight || src.naturalHeight; if(!sw) return;
+  var scale = Math.max(c.width / sw, c.height / sh), ox = (c.width - sw * scale) / 2, oy = (c.height - sh * scale) / 2;
+  preds.forEach(function(p){
+    var w = WORDS[p.class]; if(!w) return;
+    var x = p.bbox[0] * scale + ox, y = p.bbox[1] * scale + oy, bw = p.bbox[2] * scale, bh = p.bbox[3] * scale;
+    ctx.lineWidth = 3 * devicePixelRatio; ctx.strokeStyle = store.got[p.class] ? '#2dd4bf' : '#7cf29c';
+    ctx.setLineDash(store.got[p.class] ? [] : [10 * devicePixelRatio, 6 * devicePixelRatio]);
+    ctx.strokeRect(x, y, bw, bh); ctx.setLineDash([]);
+    var label = w[1] + ' ' + (store.got[p.class] ? w[0] : '?');
+    ctx.font = '800 ' + (16 * devicePixelRatio) + 'px Manrope, sans-serif';
+    var tw = ctx.measureText(label).width + 14 * devicePixelRatio;
+    ctx.fillStyle = 'rgba(11,14,26,.85)'; ctx.fillRect(x, Math.max(0, y - 26 * devicePixelRatio), tw, 24 * devicePixelRatio);
+    ctx.fillStyle = '#fff'; ctx.fillText(label, x + 7 * devicePixelRatio, Math.max(18 * devicePixelRatio, y - 8 * devicePixelRatio));
+  });
+}
+function pick(preds){
+  var found = preds.filter(function(p){ return WORDS[p.class]; }).sort(function(a, b){ return b.score - a.score; });
+  $('hudLeft').textContent = found.length ? '🎯 ' + found.length + ' thing' + (found.length > 1 ? 's' : '') + ' found' : '🔎 Looking…';
+  if(current) return;
+  var now = Date.now();
+  // prefer mission targets, then things not caught yet
+  found.sort(function(a, b){ return score(b) - score(a); });
+  for(var i = 0; i < found.length; i++){
+    var k = found[i].class;
+    if(lastSeen[k] && now - lastSeen[k] < 8000) continue;   // don't nag about the same thing
+    if(mode === 'mission' && mission.indexOf(k) < 0 && store.got[k]) continue;
+    showCard(k); return;
+  }
+  function score(p){ var s = p.score; if(mission.indexOf(p.class) > -1 && !missionGot[p.class]) s += 2; if(!store.got[p.class]) s += 1; return s; }
+}
+
+/* ---------- word card ---------- */
+function showCard(k){
+  current = k; paused = true; lastSeen[k] = Date.now();
+  var w = WORDS[k];
+  $('cEm').textContent = w[1]; $('cWord').textContent = w[0]; $('cEx').textContent = '"' + w[2] + '"';
+  $('cHeard').textContent = SR ? 'Listen, then press 🎤 and say the word.' : 'Listen and repeat the word out loud, then press ✅.';
+  $('cHeard').className = 'heard';
+  $('cSay').textContent = SR ? '🎤 Say it' : '✅ I said it';
+  $('card').classList.add('on');
+  say(w[0], 0.85);
+}
+function hideCard(){ $('card').classList.remove('on'); current = null; paused = false; }
+$('cListen').onclick = function(){ if(current){ var w = WORDS[current]; say(w[0] + '. ' + w[2], 0.85); } };
+$('cSkip').onclick = hideCard;
+$('cSay').onclick = function(){
+  if(!current) return; var k = current, w = WORDS[k], btn = this;
+  if(!SR){ catchIt(k); return; }
+  btn.disabled = true; btn.textContent = '👂 Listening…'; $('cHeard').textContent = 'Say: "' + w[0] + '"'; $('cHeard').className = 'heard';
+  try{ speechSynthesis.cancel(); }catch(e){}
+  listenFor(w[0], function(ok, heard, err){
+    btn.disabled = false; btn.textContent = '🎤 Try again';
+    if(ok === null){ catchIt(k); return; }
+    if(ok){ catchIt(k); }
+    else if(err === 'not-allowed' || err === 'service-not-allowed'){ $('cHeard').textContent = 'The microphone is blocked. Say it out loud and press ✅.'; btn.textContent = '✅ I said it'; SR = null; }
+    else { $('cHeard').className = 'heard no'; $('cHeard').textContent = heard ? 'I heard "' + heard + '". Listen again and try once more!' : 'I didn\'t hear you. Try again, a bit louder!'; }
+  });
+};
+function catchIt(k){
+  var isNew = !store.got[k];
+  if(isNew){ store.got[k] = Date.now(); save(store); sessionXP += 10; sessionNew++; }
+  if(mode === 'mission' && mission.indexOf(k) > -1 && !missionGot[k]){ missionGot[k] = 1; sessionXP += 10; renderMission(); }
+  $('cHeard').className = 'heard ok'; $('cHeard').textContent = isNew ? '✅ Caught! New word: +10 XP' : '✅ Well said! (already in your collection)';
+  var f = $('flash'); f.classList.add('on'); setTimeout(function(){ f.classList.remove('on'); }, 60);
+  renderGrid();
+  if(mode === 'mission' && mission.every(function(m){ return missionGot[m]; })){ setTimeout(function(){ endMission(true); }, 900); return; }
+  setTimeout(hideCard, 1300);
+}
+
+/* ---------- mission ---------- */
+function renderMission(){ $('missionList').innerHTML = mission.map(function(k){ var w = WORDS[k]; return '<span class="' + (missionGot[k] ? 'got' : '') + '">' + w[1] + ' ' + esc(w[0]) + '</span>'; }).join(''); }
+function startTimer(){
+  endAt = Date.now() + 180000; $('timer').classList.remove('hide');
+  clearInterval(timerId);
+  timerId = setInterval(function(){
+    var left = Math.max(0, endAt - Date.now()), s = Math.ceil(left / 1000);
+    $('timer').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    if(left <= 0) endMission(false);
+  }, 250);
+}
+function endMission(won){
+  clearInterval(timerId); timerId = null; running = false; paused = true; $('card').classList.remove('on'); current = null;
+  var n = Object.keys(missionGot).length;
+  if(won) sessionXP += 30;
+  $('loading').classList.remove('hide');
+  $('loadMsg').innerHTML = won ? '🏆 Mission complete! +' + sessionXP + ' XP' : '⏰ Time\'s up! You found ' + n + ' of 3.';
+  $('loadSub').innerHTML = '<span style="display:block;margin-top:12px"><button class="btn gold" onclick="start(\'mission\')">New mission</button> <button class="btn" onclick="stopAll()">Finish</button></span>';
+  document.querySelector('#loading .spin').classList.add('hide');
+  finishSession();
+}
+
+/* ---------- photo fallback ---------- */
+$('photo').onchange = function(){
+  var f = this.files && this.files[0]; if(!f) return;
+  var img = $('still'); img.src = URL.createObjectURL(f); img.classList.remove('hide'); $('video').classList.add('hide');
+  running = false; $('loading').classList.add('hide');
+  img.onload = function(){ getModel().then(function(m){ return m.detect(img, 6, 0.5); }).then(function(p){ draw(p, img); var found = p.filter(function(x){ return WORDS[x.class]; }); if(found.length){ lastSeen = {}; current = null; showCard(found[0].class); } else { $('hudLeft').textContent = '🤔 Nothing I know — try another photo'; } }); };
+};
+
+$('free').onclick = function(){ start('free'); };
+$('mission').onclick = function(){ start('mission'); };
+$('stop').onclick = stopAll;
+document.addEventListener('visibilitychange', function(){ if(document.hidden && running){ paused = true; } else if(running && !current){ paused = false; } });
+window.addEventListener('pagehide', finishSession);
+</script>
+<script src="helper-bot.js" defer></script>
+<script src="theme-switcher.js"></script>
+</body>
+</html>

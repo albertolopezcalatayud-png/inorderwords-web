@@ -451,6 +451,22 @@
   @media (max-width:700px){ .lvl-test{grid-template-columns:1fr; gap:18px; padding:20px;} .lt-ladder{height:120px;} }
   @media (prefers-reduced-motion:reduce){ .lt-pin{animation:none; transform:translateX(calc(200% + 16px));} .lvl-test{transition:none;} }
 
+
+  /* New: The Case · Word Hunt · Say It */
+  .newband{max-width:860px; margin:-34px auto 64px;}
+  .newband h2{font-family:'Unbounded',sans-serif; font-weight:800; font-size:clamp(17px,2.6vw,21px); margin:0 0 12px; display:flex; align-items:center; gap:10px;}
+  .newband h2 .nb-tag{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--bg); background:var(--gold); padding:3px 8px; border-radius:99px;}
+  .nb-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  .nb-card{display:flex; flex-direction:column; gap:6px; padding:18px; border-radius:20px; text-decoration:none; color:var(--text); background:var(--bg-panel); border:1px solid rgba(255,255,255,.1); transition:transform .2s ease, border-color .2s ease;}
+  .nb-card:hover{transform:translateY(-3px); border-color:var(--nb);}
+  .nb-card:focus-visible{outline:2px solid var(--nb); outline-offset:3px;}
+  .nb-ic{font-size:34px; line-height:1;}
+  .nb-t{font-family:'Unbounded',sans-serif; font-weight:800; font-size:18px;}
+  .nb-d{font-size:13.5px; color:var(--text-sub); line-height:1.45; font-weight:600;}
+  .nb-what{margin-top:auto; padding-top:6px; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--nb);}
+  @media (max-width:760px){ .nb-grid{grid-template-columns:1fr;} .newband{margin-top:-40px;} }
+  @media (prefers-reduced-motion:reduce){ .nb-card{transition:none;} }
+
   /* Today in English: daily word, weekly idiom and a fact, right under the title */
   .today{max-width:860px; margin:26px auto 0; text-align:left;}
   .today-head{display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; margin:0 0 12px;}
@@ -551,6 +567,31 @@
       <span class="lt-pin"><b>?</b></span>
     </span>
   </a>
+
+
+  <section class="newband" id="new" aria-labelledby="newT">
+    <h2 id="newT"><span class="nb-tag">NEW</span> Try something different</h2>
+    <div class="nb-grid">
+      <a class="nb-card" href="the-case.html" style="--nb:#ffcc66">
+        <span class="nb-ic" aria-hidden="true">🕵️</span>
+        <span class="nb-t">The Case</span>
+        <span class="nb-d">A mystery story your whole class solves together. Play, earn XP, open the next chapter first.</span>
+        <span class="nb-what">Reading · Class race</span>
+      </a>
+      <a class="nb-card" href="word-hunt.html" style="--nb:#7cf29c">
+        <span class="nb-ic" aria-hidden="true">📷</span>
+        <span class="nb-t">Word Hunt</span>
+        <span class="nb-d">Point your phone at things around you. The camera tells you the English word — say it to catch it.</span>
+        <span class="nb-what">Vocabulary · Speaking</span>
+      </a>
+      <a class="nb-card" href="say-it.html" style="--nb:#ff7ad9">
+        <span class="nb-ic" aria-hidden="true">🎙️</span>
+        <span class="nb-t">Say It</span>
+        <span class="nb-d">A space game with no buttons: say the right word to destroy each meteor.</span>
+        <span class="nb-what">Pronunciation · Irregular verbs</span>
+      </a>
+    </div>
+  </section>
 
   <div class="sticky-nav" id="stickyNav" aria-label="Quick navigation">
     <a href="#top" class="sn-grade" id="snGrade" title="Change grade">🎒 <span>All grades</span></a>

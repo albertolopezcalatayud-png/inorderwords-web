@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<script src="iow-audio-fix.js"></script>
+<meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Case — In Order Words</title>
+<meta name="description" content="A mystery story in English that your whole class solves together. Play the games, earn XP and unlock the next chapter before the other classes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="In Order Words">
+<meta property="og:title" content="The Case — a class mystery in English">
+<meta property="og:description" content="Read, find the clues and solve the mystery with your class.">
+<meta property="og:url" content="https://inorderwords.com/the-case.html">
+<meta property="og:image" content="https://inorderwords.com/og-image.png">
+<meta name="theme-color" content="#0b0e1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0e1a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%95%B5%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://inorderwords.com/the-case.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@400;500;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e1a; --panel:#12172c; --panel2:#161c36; --line:rgba(255,255,255,0.09);
+  --text:#f4f2ec; --sub:#9aa1ba; --gold:#ffcc66; --ok:#2dd4bf; --bad:#ff5c7a;
+  --paper:#f3e6c4; --paper2:#e9d8ad; --ink:#2b2418; --red:#b3261e;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:var(--bg); color:var(--text); font-family:'Manrope',system-ui,sans-serif; min-height:100%;}
+body{padding:14px 16px 60px; display:flex; justify-content:center;}
+.wrap{width:100%; max-width:720px; display:flex; flex-direction:column; gap:16px;}
+h1,h2,h3{font-family:'Unbounded',sans-serif; text-wrap:balance;}
+button{font:inherit; cursor:pointer;}
+.top{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.home{text-decoration:none; font-size:22px; line-height:1;}
+.brand{font-family:'Unbounded'; font-weight:800; font-size:13px; letter-spacing:.08em; color:var(--sub); text-transform:uppercase;}
+.spacer{flex:1;}
+.hero{position:relative; overflow:hidden; border-radius:22px; padding:26px 22px; background:
+  radial-gradient(120% 90% at 85% 0%, rgba(255,204,102,.18), transparent 60%),
+  linear-gradient(160deg,#1b2140,#0f1328); border:1px solid var(--line);}
+.hero .tag{display:inline-block; font-family:'Special Elite',monospace; color:var(--red); background:var(--paper); padding:4px 10px; border-radius:4px; transform:rotate(-2deg); font-size:13px; letter-spacing:.06em;}
+.hero h1{font-size:clamp(28px,7vw,46px); margin:12px 0 6px; line-height:1.05;}
+.hero p{color:#cfd3e4; max-width:52ch; line-height:1.5;}
+.hero .bell{position:absolute; right:14px; bottom:-8px; font-size:88px; opacity:.18; transform:rotate(12deg);}
+.panel{background:linear-gradient(135deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:18px; padding:16px;}
+.panel h2{font-size:15px; letter-spacing:.04em; margin-bottom:10px;}
+.muted{color:var(--sub); font-size:13px; line-height:1.45;}
+.bar{height:12px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; margin:10px 0 6px;}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),#ff9f5a); border-radius:99px; transition:width .6s;}
+.classline{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-weight:700;}
+.classline .xp{color:var(--gold); font-variant-numeric:tabular-nums;}
+.chapters{display:grid; gap:10px;}
+.ch{display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:14px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--text);}
+.ch:hover:not([disabled]){border-color:var(--gold);}
+.ch .n{flex:0 0 40px; height:40px; border-radius:10px; display:grid; place-items:center; font-family:'Unbounded'; font-weight:800; background:var(--paper); color:var(--ink);}
+.ch .t{flex:1; min-width:0;}
+.ch .t b{display:block; font-size:15px;}
+.ch .t span{font-size:12px; color:var(--sub);}
+.ch .st{font-size:20px;}
+.ch[disabled]{opacity:.55; cursor:not-allowed;}
+.ch[disabled] .n{background:#3a3f57; color:#9aa1ba;}
+.ch.done .n{background:var(--ok); color:#062a25;}
+.race{display:grid; gap:6px;}
+.race .r{display:grid; grid-template-columns:86px 1fr 42px; align-items:center; gap:8px; font-size:12.5px;}
+.race .r .rb{height:8px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden;}
+.race .r .rb i{display:block; height:100%; background:var(--ok);}
+.race .r.me{font-weight:800; color:var(--gold);}
+.race .r.me .rb i{background:var(--gold);}
+.race .r .c{text-align:right; font-variant-numeric:tabular-nums; color:var(--sub);}
+/* reader */
+.reader{display:none;}
+.reader.on{display:flex; flex-direction:column; gap:14px;}
+.list.off{display:none;}
+.page{background:var(--paper); color:var(--ink); border-radius:6px 18px 18px 6px; padding:22px 20px 26px; box-shadow:0 18px 40px rgba(0,0,0,.45); position:relative;}
+.page:before{content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:repeating-linear-gradient(180deg,#c9b27c 0 10px,#e0cb93 10px 20px); border-radius:6px 0 0 6px;}
+.page .kicker{font-family:'Special Elite',monospace; color:var(--red); font-size:13px; letter-spacing:.08em;}
+.page h2{font-size:clamp(20px,5vw,28px); margin:4px 0 14px; color:#1d1810;}
+.page p{font-size:17px; line-height:1.62; margin:0 0 12px; max-width:62ch;}
+.page .log{display:block; font-family:'Special Elite',monospace; background:#fffaf0; border:1px dashed #a48a52; padding:10px 12px; border-radius:6px; font-size:15px; line-height:1.6;}
+g{border-bottom:2px dotted #a2652a; cursor:help; color:#5a3410; font-style:normal;}
+.gpop{position:absolute; z-index:50; max-width:260px; background:#1d1810; color:#f7ecd2; padding:10px 12px; border-radius:10px; font-size:14px; line-height:1.4; box-shadow:0 10px 24px rgba(0,0,0,.4);}
+.gpop b{color:var(--gold); display:block; margin-bottom:2px;}
+.say{float:right; margin:0 0 6px 10px; border:none; background:#1d1810; color:#f7ecd2; border-radius:99px; padding:6px 12px; font-size:13px; font-weight:700;}
+.say.on{background:var(--red);}
+.nav{display:flex; gap:10px; flex-wrap:wrap;}
+.btn{border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--text); border-radius:12px; padding:11px 16px; font-weight:800;}
+.btn.gold{background:var(--gold); color:#1a1300; border-color:transparent;}
+.btn:disabled{opacity:.5; cursor:not-allowed;}
+.quiz{display:grid; gap:12px;}
+.q{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px;}
+.q p{font-weight:800; margin-bottom:10px;}
+.opts{display:grid; gap:8px;}
+.opt{text-align:left; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text); border-radius:10px; padding:10px 12px; font-weight:600;}
+.opt.ok{background:rgba(45,212,191,.18); border-color:var(--ok);}
+.opt.no{background:rgba(255,92,122,.16); border-color:var(--bad);}
+.opt.pick{border-color:var(--gold); background:rgba(255,204,102,.14);}
+.clue{background:var(--paper2); color:var(--ink); border-radius:10px; padding:12px 14px; border-left:6px solid var(--red); transform:rotate(-.4deg);}
+.clue b{font-family:'Special Elite',monospace; color:var(--red); display:block; margin-bottom:4px; letter-spacing:.04em;}
+.clues{display:grid; gap:10px;}
+.result{padding:14px; border-radius:14px; font-weight:700; line-height:1.5;}
+.result.ok{background:rgba(45,212,191,.15); border:1px solid var(--ok);}
+.result.no{background:rgba(255,92,122,.12); border:1px solid var(--bad);}
+.stamp{display:inline-block; font-family:'Special Elite',monospace; color:var(--red); border:3px solid var(--red); padding:4px 10px; transform:rotate(-6deg); font-size:20px; letter-spacing:.1em;}
+.note{font-size:12px; color:var(--sub);}
+@media (prefers-reduced-motion: reduce){ .bar i{transition:none;} }
+@media (max-width:480px){ .page{padding:18px 15px 22px;} .page p{font-size:16px;} .race .r{grid-template-columns:74px 1fr 38px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="index.html" title="Back to home" aria-label="Back to home">🏠</a>
+    <span class="brand">In Order Words · The Case</span>
+    <span class="spacer"></span>
+    <div id="iowId"></div>
+  </div>
+
+  <div class="list" id="list">
+    <section class="hero">
+      <span class="tag">CASE FILE Nº 1</span>
+      <h1 id="caseTitle">The Silent Bell</h1>
+      <p>A mystery in English that your <b>whole class</b> solves together. Read each chapter, answer the questions and collect the clues. Every game you play on In Order Words adds XP to your class — and your class needs XP to open the next chapter.</p>
+      <span class="bell" aria-hidden="true">🔔</span>
+    </section>
+
+    <section class="panel" id="progressBox">
+      <h2>🏫 YOUR CLASS</h2>
+      <div class="classline"><span id="myClass">Choose your class to see its progress</span><span class="xp" id="myXp"></span></div>
+      <div class="bar"><i id="myBar" style="width:0%"></i></div>
+      <div class="muted" id="nextInfo">Play any game on the site (Vocab Rush, Verb Striker, Levlup…) to earn XP for your class.</div>
+      <div class="nav" style="margin-top:12px"><button class="btn" id="pickClass">Choose / change class</button></div>
+    </section>
+
+    <section class="panel">
+      <h2>📂 CHAPTERS</h2>
+      <div class="chapters" id="chapters"></div>
+      <p class="note" style="margin-top:10px">🔒 A chapter opens on its date <b>and</b> when your class has enough XP.</p>
+    </section>
+
+    <section class="panel">
+      <h2>🗂️ YOUR CLUE CARDS</h2>
+      <div class="clues" id="myClues"><p class="muted">Answer the questions at the end of each chapter to win clue cards.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>🏁 THE RACE BETWEEN CLASSES</h2>
+      <div class="race" id="race"><p class="muted">Loading…</p></div>
+      <p class="note" style="margin-top:8px" id="raceNote">XP earned by each class since the case started.</p>
+    </section>
+    <section class="panel" id="avBox"><h2>🧑‍🚀 YOUR AVATAR</h2></section>
+  </div>
+
+  <div class="reader" id="reader">
+    <div class="nav"><button class="btn" id="back">← All chapters</button></div>
+    <article class="page" id="page"></article>
+    <section id="after"></section>
+  </div>
+</div>
+
+<script src="the-case-story.js"></script>
+<script src="class-sync.js"></script>
+<script>
+(function(){
+  var C = window.CASE_CONFIG, S = window.CASE_STORY, G = window.CASE_GLOSSARY;
+  var KEY = 'iowCase1:';
+  var TEACHER_HASH = '1op7f4b';   // teacher preview: the-case.html?teacher=<code> opens every chapter
+  function ls(k, d){ try{ var v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } }
+  function lsSet(k, v){ try{ localStorage.setItem(KEY + k, JSON.stringify(v)); }catch(e){} }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function hash(x){ x = String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); var h = 5381; for(var i = 0; i < x.length; i++){ h = ((h << 5) + h) ^ x.charCodeAt(i); } return (h >>> 0).toString(36); }
+  var teacher = false;
+  try{ var tq = new URLSearchParams(location.search).get('teacher'); if(tq && hash(tq) === TEACHER_HASH){ teacher = true; sessionStorage.setItem('iowCaseTeacher', '1'); } if(sessionStorage.getItem('iowCaseTeacher') === '1') teacher = true; }catch(e){}
+
+  document.getElementById('caseTitle').textContent = C.title;
+  if(window.IOW) IOW.mountIdentity(document.getElementById('iowId')); if(window.IOW && IOW.mountAvatarPicker) IOW.mountAvatarPicker(document.getElementById('avBox'));
+
+  var progress = null;   // {classes:{'1º ESO A':{xp,players}}} or null if the backend can't say
+  var today = new Date(); today.setHours(0,0,0,0);
+  function dateOf(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function fmtDate(s){ return dateOf(s).toLocaleDateString('en-GB', {day:'numeric', month:'short'}); }
+  function myClass(){ return window.IOW ? IOW.getIdentity().grade : ''; }
+  function classXP(cl){ return (progress && progress.classes && progress.classes[cl]) ? (progress.classes[cl].xp || 0) : 0; }
+  function isOpen(i, cl){
+    if(teacher) return true;
+    var o = C.open[i]; if(!o) return false;
+    if(dateOf(o.date) > today) return false;
+    if(!progress) return true;               // backend can't count XP yet: open by date only
+    return classXP(cl) >= o.xp;
+  }
+  function lockReason(i, cl){
+    var o = C.open[i];
+    if(dateOf(o.date) > today) return 'Opens on ' + fmtDate(o.date);
+    if(progress && classXP(cl) < o.xp) return 'Your class needs ' + o.xp.toLocaleString('en-GB') + ' XP';
+    return '';
+  }
+
+  function renderProgress(){
+    var cl = myClass();
+    var mc = document.getElementById('myClass'), mx = document.getElementById('myXp'), bar = document.getElementById('myBar'), ni = document.getElementById('nextInfo');
+    if(!cl){ mc.textContent = 'Choose your class to see its progress'; mx.textContent = ''; bar.style.width = '0%'; return; }
+    mc.textContent = cl;
+    if(!progress){ mx.textContent = ''; bar.style.width = '0%'; ni.textContent = 'Chapters open on their dates. Keep playing — soon your class XP will count too!'; return; }
+    var xp = classXP(cl), players = (progress.classes[cl] || {}).players || 0;
+    var next = null; for(var i = 0; i < C.open.length; i++){ if(C.open[i].xp > xp){ next = i; break; } }
+    var goal = next === null ? C.open[C.open.length - 1].xp : C.open[next].xp;
+    var prev = next === null || next === 0 ? 0 : C.open[next - 1].xp;
+    mx.textContent = xp.toLocaleString('en-GB') + ' XP';
+    bar.style.width = (next === null ? 100 : Math.max(3, Math.min(100, (xp - prev) / (goal - prev) * 100))) + '%';
+    ni.innerHTML = next === null ? '🎉 Your class has enough XP for every chapter!' :
+      '<b>' + (goal - xp).toLocaleString('en-GB') + ' XP</b> more for chapter ' + (next + 1) + ' · ' + players + ' player' + (players === 1 ? '' : 's') + ' in your class so far.';
+  }
+
+  function renderChapters(){
+    var cl = myClass(), done = ls('quiz', {}), box = document.getElementById('chapters');
+    box.innerHTML = S.map(function(ch, i){
+      var open = isOpen(i, cl), why = open ? '' : lockReason(i, cl);
+      var state = open ? (done[i] ? '✅' : (ch.accuse ? '⚖️' : (ch.solution ? '🔔' : '📖'))) : '🔒';
+      var sub = open ? (ch.accuse ? 'Make your accusation' : ch.solution ? 'The solution' : (done[i] ? 'Clue card won' : 'Read and answer 3 questions')) : why;
+      return '<button class="ch' + (done[i] ? ' done' : '') + '" data-i="' + i + '"' + (open ? '' : ' disabled') + '><span class="n">' + (i + 1) + '</span><span class="t"><b>' + esc(ch.title) + '</b><span>' + esc(sub) + '</span></span><span class="st">' + state + '</span></button>';
+    }).join('');
+    box.querySelectorAll('.ch').forEach(function(b){ b.addEventListener('click', function(){ openChapter(+b.dataset.i); }); });
+  }
+
+  function clueById(id){ for(var i = 0; i < S.length; i++){ if(S[i].clue && S[i].clue.id === id) return S[i].clue; } return null; }
+  function renderClues(){
+    var got = ls('clues', []), box = document.getElementById('myClues');
+    if(!got.length){ box.innerHTML = '<p class="muted">Answer the questions at the end of each chapter to win clue cards.</p>'; return; }
+    box.innerHTML = got.map(function(id){ var c = clueById(id); return c ? '<div class="clue"><b>' + esc(c.title.toUpperCase()) + '</b>' + esc(c.text) + '</div>' : ''; }).join('');
+  }
+
+  function renderRace(){
+    var box = document.getElementById('race');
+    if(!progress){ box.innerHTML = '<p class="muted">The class race starts soon.</p>'; return; }
+    var cl = myClass(), max = 1, rows = (window.IOW ? IOW.GRADES : []).map(function(g){ var x = classXP(g); if(x > max) max = x; return {g:g, x:x}; });
+    rows.sort(function(a, b){ return b.x - a.x; });
+    box.innerHTML = rows.map(function(r){
+      var ch = 0; for(var i = 0; i < C.open.length; i++){ if(r.x >= C.open[i].xp) ch = i + 1; }
+      return '<div class="r' + (r.g === cl ? ' me' : '') + '"><span>' + esc(r.g) + '</span><span class="rb"><i style="width:' + Math.round(r.x / max * 100) + '%"></i></span><span class="c">' + (r.x >= 1000 ? (r.x / 1000).toFixed(1) + 'k' : r.x) + '</span></div>';
+    }).join('');
+  }
+
+  function renderAll(){ renderProgress(); renderChapters(); renderClues(); renderRace(); }
+
+  function loadProgress(){
+    if(!window.IOW || !IOW.jsonpRead) { renderAll(); return; }
+    IOW.jsonpRead({action:'class_progress', since:C.start}, 12000).then(function(d){
+      progress = (d && d.ok && d.classes && typeof d.classes === 'object') ? d : null;
+      renderAll();
+    }).catch(function(){ progress = null; renderAll(); });
+  }
+
+  /* ---------- glossary popover ---------- */
+  var pop = null;
+  function hidePop(){ if(pop && pop.parentNode) pop.parentNode.removeChild(pop); pop = null; }
+  document.addEventListener('click', function(e){
+    var g = e.target.closest && e.target.closest('g');
+    hidePop();
+    if(!g) return;
+    var w = g.textContent.toLowerCase(), def = G[w] || G[w.replace(/(ed|s)$/, '')] || G[g.dataset.w];
+    if(!def) return;
+    pop = document.createElement('div'); pop.className = 'gpop';
+    pop.innerHTML = '<b>' + esc(g.dataset.w || w) + '</b>' + esc(def);
+    document.body.appendChild(pop);
+    var r = g.getBoundingClientRect(), pw = pop.offsetWidth;
+    pop.style.left = Math.max(8, Math.min(innerWidth - pw - 8, r.left)) + 'px';
+    pop.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    e.stopPropagation();
+  });
+
+  /* ---------- read aloud ---------- */
+  var voice = null;
+  function pickVoice(){ try{ var vs = speechSynthesis.getVoices(); voice = vs.find(function(v){ return /en[-_]GB/i.test(v.lang); }) || vs.find(function(v){ return /^en/i.test(v.lang); }) || null; }catch(e){} }
+  if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function plain(html){ var d = document.createElement('div'); d.innerHTML = html.replace(/<br>/g, '. '); return d.textContent; }
+  function readAloud(btn, parts){
+    if(!('speechSynthesis' in window)) return;
+    if(btn.classList.contains('on')){ speechSynthesis.cancel(); btn.classList.remove('on'); btn.textContent = '🔊 Listen'; return; }
+    speechSynthesis.cancel(); btn.classList.add('on'); btn.textContent = '⏹ Stop';
+    var k = 0;
+    (function next(){
+      if(k >= parts.length || !btn.classList.contains('on')){ btn.classList.remove('on'); btn.textContent = '🔊 Listen'; return; }
+      var u = new SpeechSynthesisUtterance(plain(parts[k++])); u.lang = 'en-GB'; if(voice) u.voice = voice; u.rate = 0.92;
+      u.onend = next; u.onerror = function(){ btn.classList.remove('on'); btn.textContent = '🔊 Listen'; };
+      speechSynthesis.speak(u);
+    })();
+  }
+
+  /* ---------- chapter reader ---------- */
+  function glossify(html){ return html.replace(/<g>(.*?)<\/g>/g, function(m, w){ var key = w.toLowerCase(); var base = G[key] ? key : (G[key.replace(/(ed|s)$/, '')] ? key.replace(/(ed|s)$/, '') : key); return '<g data-w="' + esc(base) + '" tabindex="0">' + w + '</g>'; }); }
+  function openChapter(i){
+    var ch = S[i], cl = myClass();
+    if(!isOpen(i, cl)) return;
+    document.getElementById('list').classList.add('off');
+    var rd = document.getElementById('reader'); rd.classList.add('on');
+    var page = document.getElementById('page');
+    page.innerHTML = '<button class="say" id="say">🔊 Listen</button><div class="kicker">CHAPTER ' + (i + 1) + '</div><h2>' + esc(ch.title) + '</h2>' +
+      ch.text.map(function(p){ return '<p>' + glossify(p) + '</p>'; }).join('') +
+      '<p class="note" style="color:#6b5a3a">Tip: tap the <g data-w="clue">underlined words</g> to see what they mean.</p>';
+    document.getElementById('say').onclick = function(){ readAloud(this, [ch.title].concat(ch.text)); };
+    var after = document.getElementById('after');
+    if(ch.quiz) renderQuiz(i, after);
+    else if(ch.accuse) renderAccuse(i, after);
+    else after.innerHTML = '<div class="nav"><span class="stamp">CASE CLOSED</span></div>';
+    window.scrollTo(0, 0);
+  }
+  function closeReader(){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    hidePop();
+    document.getElementById('reader').classList.remove('on');
+    document.getElementById('list').classList.remove('off');
+    renderAll(); window.scrollTo(0, 0);
+  }
+  document.getElementById('back').onclick = closeReader;
+
+  function renderQuiz(i, box){
+    var ch = S[i], done = ls('quiz', {}), picks = {};
+    delete box.dataset.checked;
+    box.innerHTML = '<div class="panel"><h2>🔎 DETECTIVE QUESTIONS</h2><div class="quiz">' + ch.quiz.map(function(q, k){
+      return '<div class="q" data-k="' + k + '"><p>' + (k + 1) + '. ' + esc(q.q) + '</p><div class="opts">' + q.o.map(function(o, j){ return '<button class="opt" data-j="' + j + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
+    }).join('') + '</div><div class="nav" style="margin-top:12px"><button class="btn gold" id="check">Check my answers</button></div><div id="qres" style="margin-top:12px"></div></div>';
+    box.querySelectorAll('.q').forEach(function(qe){
+      qe.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){ if(box.dataset.checked) return; qe.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('pick'); }); b.classList.add('pick'); picks[qe.dataset.k] = +b.dataset.j; }; });
+    });
+    document.getElementById('check').onclick = function(){
+      if(Object.keys(picks).length < ch.quiz.length){ document.getElementById('qres').innerHTML = '<p class="muted">Answer all 3 questions first.</p>'; return; }
+      var right = 0;
+      box.querySelectorAll('.q').forEach(function(qe){ var k = +qe.dataset.k, a = ch.quiz[k].a; qe.querySelectorAll('.opt').forEach(function(b){ var j = +b.dataset.j; b.classList.remove('pick'); if(j === a) b.classList.add('ok'); else if(j === picks[k]) b.classList.add('no'); }); if(picks[k] === a) right++; });
+      var res = document.getElementById('qres');
+      if(right === ch.quiz.length){
+        var first = !done[i];
+        done[i] = true; lsSet('quiz', done);
+        var got = ls('clues', []); if(got.indexOf(ch.clue.id) < 0){ got.push(ch.clue.id); lsSet('clues', got); }
+        res.innerHTML = '<div class="result ok">Great detective work! 3/3. You win a clue card:</div><div class="clue" style="margin-top:10px"><b>' + esc(ch.clue.title.toUpperCase()) + '</b>' + esc(ch.clue.text) + '</div>';
+        if(first && window.IOW) IOW.ensureIdentity(function(){ IOW.postScore('The Case', C.quizXP, {correct:3, wrong:0, unit:'chapter ' + (i + 1)}); });
+        this.disabled = true; box.dataset.checked = '1';
+      } else {
+        res.innerHTML = '<div class="result no">' + right + '/3. Read the chapter again and try once more — a detective never gives up!</div><div class="nav" style="margin-top:10px"><button class="btn" id="retry">Try again</button></div>';
+        box.dataset.checked = '1';
+        document.getElementById('retry').onclick = function(){ renderQuiz(i, box); };
+      }
+    };
+  }
+
+  function renderAccuse(i, box){
+    var ch = S[i], prev = ls('accused', null), got = ls('clues', []);
+    if(prev){
+      var solOpen = isOpen(i + 1, myClass());
+      box.innerHTML = '<div class="panel"><h2>⚖️ YOUR ACCUSATION</h2><p>You accused <b>' + esc(ch.suspects[prev.s]) + '</b>.</p><div class="result ' + (prev.ok ? 'ok">🎉 Correct! You solved the case. +' + C.accuseXP + ' XP for your class.' : 'no">Not quite… Read the solution when chapter ' + (i + 2) + ' opens.') + '</div>' +
+        (solOpen ? '' : '<p class="muted" style="margin-top:10px">The solution opens on ' + fmtDate(C.open[i + 1].date) + '. Don\'t tell the other classes!</p>') + '</div>';
+      return;
+    }
+    function group(title, name, items, multi){ return '<div class="q"><p>' + title + '</p><div class="opts" data-g="' + name + '"' + (multi ? ' data-multi="1"' : '') + '>' + items.map(function(t, j){ return '<button class="opt" data-j="' + j + '">' + t + '</button>'; }).join('') + '</div></div>'; }
+    var clueItems = got.length ? got.map(function(id){ var c = clueById(id); return '<b>' + esc(c.title) + '</b>'; }) : [];
+    box.innerHTML = '<div class="panel"><h2>⚖️ YOUR ACCUSATION · ONE TRY ONLY</h2><div class="quiz">' +
+      group('1. Who took Old Bertha?', 's', ch.suspects.map(esc)) +
+      group('2. Why?', 'm', ch.motives.map(esc)) +
+      (got.length >= 2 ? group('3. Choose the TWO clue cards that prove it.', 'e', clueItems, true) : '<div class="q"><p>3. Evidence</p><p class="muted">You need at least two clue cards. Answer the questions in the earlier chapters first!</p></div>') +
+      '</div><div class="nav" style="margin-top:12px"><button class="btn gold" id="accuse"' + (got.length >= 2 ? '' : ' disabled') + '>Accuse!</button></div></div>';
+    var sel = {s:null, m:null, e:[]};
+    box.querySelectorAll('.opts').forEach(function(o){
+      o.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){
+        var g = o.dataset.g, j = +b.dataset.j;
+        if(o.dataset.multi){ var k = sel.e.indexOf(j); if(k > -1){ sel.e.splice(k, 1); b.classList.remove('pick'); } else if(sel.e.length < 2){ sel.e.push(j); b.classList.add('pick'); } }
+        else { o.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('pick'); }); b.classList.add('pick'); sel[g] = j; }
+      }; });
+    });
+    var btn = document.getElementById('accuse');
+    if(btn) btn.onclick = function(){
+      if(sel.s === null || sel.m === null || sel.e.length < 2){ alertBox('Choose a person, a reason and two clue cards.'); return; }
+      var ids = sel.e.map(function(j){ return got[j]; });
+      var okEvidence = ids.every(function(id){ return ch.evidence.indexOf(id) > -1 || (ch.evidenceAlso || []).indexOf(id) > -1; }) && ids.some(function(id){ return ch.evidence.indexOf(id) > -1; });
+      var ok = sel.s === ch.culprit && sel.m === ch.motive && okEvidence;
+      lsSet('accused', {s:sel.s, m:sel.m, e:ids, ok:ok});
+      if(ok && window.IOW) IOW.ensureIdentity(function(){ IOW.postScore('The Case', C.accuseXP, {correct:1, wrong:0, unit:'accusation'}); });
+      renderAccuse(i, box); renderChapters();
+    };
+  }
+  function alertBox(msg){ var b = document.getElementById('after'); var p = b.querySelector('.amsg'); if(!p){ p = document.createElement('p'); p.className = 'muted amsg'; p.style.marginTop = '10px'; b.appendChild(p); } p.textContent = msg; }
+
+  document.getElementById('pickClass').onclick = function(){ if(window.IOW) IOW.ensureIdentity(function(){ renderAll(); }); };
+  document.addEventListener('iow:identity', renderAll);
+  var lastId = '';
+  setInterval(function(){ var id = myClass(); if(id !== lastId){ lastId = id; renderAll(); } }, 1500);
+
+  renderAll();
+  loadProgress();
+})();
+</script>
+<script src="helper-bot.js" defer></script>
+<script src="theme-switcher.js"></script>
+</body>
+</html>

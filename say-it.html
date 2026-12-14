@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<script src="iow-audio-fix.js"></script>
+<meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Say It — In Order Words</title>
+<meta name="description" content="A space game you play with your voice. Say the right English word to destroy each meteor: irregular verbs and tricky sounds.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="In Order Words">
+<meta property="og:title" content="Say It — play with your voice">
+<meta property="og:description" content="No buttons: say the word to destroy the meteor.">
+<meta property="og:url" content="https://inorderwords.com/say-it.html">
+<meta property="og:image" content="https://inorderwords.com/og-image.png">
+<meta name="theme-color" content="#0b0e1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0e1a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%8E%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://inorderwords.com/say-it.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#0b0e1a; --panel:#12172c; --panel2:#161c36; --line:rgba(255,255,255,.09); --text:#f4f2ec; --sub:#9aa1ba; --gold:#ffcc66; --ok:#2dd4bf; --bad:#ff5c7a; --mic:#ff7ad9; }
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:var(--bg); color:var(--text); font-family:'Manrope',system-ui,sans-serif; min-height:100%;}
+body{padding:14px 16px 60px; display:flex; justify-content:center;}
+.wrap{width:100%; max-width:640px; display:flex; flex-direction:column; gap:14px;}
+h1,h2{font-family:'Unbounded',sans-serif; text-wrap:balance;}
+button{font:inherit; cursor:pointer;}
+.top{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.home{text-decoration:none; font-size:22px;}
+.brand{font-family:'Unbounded'; font-weight:800; font-size:13px; letter-spacing:.08em; color:var(--sub); text-transform:uppercase;}
+.spacer{flex:1;}
+.hero{border-radius:22px; padding:22px; background:radial-gradient(110% 90% at 100% 0%, rgba(255,122,217,.2), transparent 60%), linear-gradient(160deg,#1d1840,#0f1328); border:1px solid var(--line);}
+.hero h1{font-size:clamp(30px,9vw,48px); line-height:1.02; margin-bottom:8px;}
+.hero h1 span{color:var(--mic);}
+.hero p{color:#cfd3e4; line-height:1.5; max-width:50ch;}
+.modes{display:grid; gap:10px; margin-top:16px;}
+.mode{display:flex; gap:12px; align-items:center; text-align:left; width:100%; padding:14px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--text);}
+.mode:hover{border-color:var(--mic);}
+.mode .em{font-size:30px;}
+.mode b{display:block; font-size:16px;}
+.mode span span{font-size:13px; color:var(--sub);}
+.note{font-size:12.5px; color:var(--sub); margin-top:12px; line-height:1.45;}
+.game{display:none; flex-direction:column; gap:10px;}
+.game.on{display:flex;}
+.hud{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+.pill{background:var(--panel); border:1px solid var(--line); border-radius:99px; padding:6px 12px; font-weight:800; font-size:13px; font-variant-numeric:tabular-nums;}
+.pill.score{color:var(--gold);}
+.stage{position:relative; width:100%; aspect-ratio:3/4; max-height:60vh; border-radius:20px; overflow:hidden; border:1px solid var(--line); background:radial-gradient(120% 80% at 50% 110%, #2a1d52 0%, #0b0e1a 60%);}
+canvas{position:absolute; inset:0; width:100%; height:100%;}
+.ear{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 12px; min-height:52px;}
+.dot{flex:0 0 14px; height:14px; border-radius:50%; background:#555b75;}
+.dot.on{background:var(--mic); box-shadow:0 0 0 0 rgba(255,122,217,.6); animation:pulse 1.4s infinite;}
+@keyframes pulse{to{box-shadow:0 0 0 14px rgba(255,122,217,0)}}
+.ear .txt{flex:1; min-width:0; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.ear .txt small{color:var(--sub); font-weight:600;}
+.typebox{display:none; gap:8px;}
+.typebox.on{display:flex;}
+.typebox input{flex:1; min-width:0; background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:12px; padding:12px; font:inherit; font-weight:700;}
+.btn{border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--text); border-radius:12px; padding:11px 16px; font-weight:800;}
+.btn.mic{background:var(--mic); color:#2a0620; border-color:transparent;}
+.btn.gold{background:var(--gold); color:#1a1300; border-color:transparent;}
+.over{position:absolute; inset:0; display:none; place-items:center; text-align:center; padding:24px; background:rgba(11,14,26,.86);}
+.over.on{display:grid;}
+.over h2{font-size:28px; margin-bottom:6px;}
+.over p{color:#cfd3e4; margin-bottom:14px;}
+.over .row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+.missed{margin:8px 0 14px; font-size:14px; color:#cfd3e4; max-width:34ch;}
+.missed b{color:var(--gold);}
+.panel{background:linear-gradient(135deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:18px; padding:16px;}
+.panel h2{font-size:14px; letter-spacing:.05em; margin-bottom:10px;}
+@media (prefers-reduced-motion: reduce){ .dot.on{animation:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="index.html" title="Back to home" aria-label="Back to home">🏠</a>
+    <span class="brand">In Order Words · Say It</span>
+    <span class="spacer"></span>
+    <div id="iowId"></div>
+  </div>
+
+  <section class="hero" id="intro">
+    <h1>Say <span>It!</span> 🎙️</h1>
+    <p>No buttons in this game. Meteors are falling on the planet — <b>say the right word out loud</b> to destroy them before they land.</p>
+    <div class="modes">
+      <button class="mode" data-mode="verbs"><span class="em">☄️</span><span><b>Irregular verbs</b><span>You see "go" — you say "went".</span></span></button>
+      <button class="mode" data-mode="sounds"><span class="em">🐑</span><span><b>Tricky sounds</b><span>Ship or sheep? Your pronunciation must be clear!</span></span></button>
+    </div>
+    <p class="note" id="micNote">🎤 Your browser will ask to use the microphone. Nothing is recorded or saved — your voice only turns into text inside the game. Works best in Chrome. Play somewhere quiet!</p>
+  </section>
+
+  <section class="game" id="game">
+    <div class="hud"><span class="pill score" id="score">0</span><span class="pill" id="lives">❤️❤️❤️</span><span class="pill" id="combo">x1</span><span class="spacer"></span><button class="btn" id="quit">⏹ Stop</button></div>
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <div class="over" id="over"><div><h2 id="oTitle">Game over</h2><p id="oText"></p><div class="missed" id="oMissed"></div><div class="row"><button class="btn mic" id="again">Play again</button><button class="btn" id="menu">Change mode</button></div></div></div>
+    </div>
+    <div class="ear"><span class="dot" id="dot"></span><span class="txt" id="heard"><small>Press start and speak…</small></span><button class="btn" id="typeToggle" title="Type instead">⌨️</button></div>
+    <div class="typebox" id="typebox"><input id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the word and press Enter"><button class="btn gold" id="typedGo">Fire</button></div>
+  </section>
+
+  <section class="panel" id="avBox"><h2>🧑‍🚀 YOUR AVATAR</h2></section>
+</div>
+
+<script src="class-sync.js"></script>
+<script>
+(function(){
+var $ = function(id){ return document.getElementById(id); };
+if(window.IOW){ IOW.mountIdentity($('iowId')); if(IOW.mountAvatarPicker) IOW.mountAvatarPicker($('avBox')); }
+
+/* [prompt, accepted answers (first = the one we show if missed)] */
+var VERBS = [
+ ['go',['went']],['see',['saw']],['eat',['ate','eight']],['buy',['bought']],['think',['thought']],['take',['took']],['make',['made','maid']],
+ ['come',['came']],['give',['gave']],['know',['knew','new']],['write',['wrote']],['run',['ran']],['swim',['swam']],['drink',['drank']],
+ ['sing',['sang']],['begin',['began']],['fly',['flew','flu']],['draw',['drew']],['throw',['threw','through']],['win',['won','one']],
+ ['sit',['sat']],['get',['got']],['find',['found']],['tell',['told']],['sell',['sold']],['feel',['felt']],['leave',['left']],
+ ['sleep',['slept']],['send',['sent','cent','scent']],['spend',['spent']],['build',['built']],['lose',['lost']],['catch',['caught','court']],
+ ['teach',['taught']],['bring',['brought']],['speak',['spoke']],['break',['broke']],['choose',['chose']],['drive',['drove']],['ride',['rode','road','rowed']],
+ ['wake',['woke']],['wear',['wore']],['steal',['stole']],['forget',['forgot']],['hear',['heard','herd']],['pay',['paid']],['say',['said']],
+ ['read',['read','red']],['blow',['blew','blue']],['grow',['grew']],['fall',['fell']],['hold',['held']],['meet',['met']],['stand',['stood']],
+ ['understand',['understood']],['become',['became']],['have',['had']],['do',['did']],['be',['was','were']],['keep',['kept']],['lend',['lent']]
+];
+var SOUNDS = [
+ ['🚢','ship'],['🐑','sheep'],['🧢','cap'],['☕','cup'],['🛏️','bed'],['👎','bad'],['🏊','pool'],['🤡','fool'],['3️⃣','three'],['🌳','tree'],
+ ['🤔','think'],['🚰','sink'],['🍓','berry'],['🛥️','boat'],['🗳️','vote'],['🚶','walk'],['💼','work'],['🪑','sit'],['💺','seat'],['⛰️','hill'],
+ ['👠','heel'],['🍟','chip'],['🏷️','cheap'],['🎩','hat'],['🔥','hot'],['🐻','bear'],['🍺','beer'],['🦵','leg'],['🧪','lab'],['🐟','fish'],
+ ['🦶','foot'],['🌙','moon'],['🧈','butter'],['🔋','battery'],['👀','eyes'],['🧊','ice'],['🌊','wave'],['🚐','van'],['🍌','banana'],['🐮','cow']
+];
+var mode = 'verbs', meteors = [], parts = [], stars = [], score = 0, lives = 3, combo = 1, hits = 0, running = false, spawnT = 0, last = 0, speed = 1, missed = [], used = {};
+var cv = $('cv'), ctx = cv.getContext('2d'), W = 0, H = 0, DPR = 1;
+function resize(){ var r = $('stage').getBoundingClientRect(); DPR = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+window.addEventListener('resize', resize);
+for(var i = 0; i < 70; i++) stars.push({x:Math.random(), y:Math.random(), r:Math.random() * 1.4 + .3, s:Math.random() * .02 + .005});
+
+function norm(t){ return String(t).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function answersOf(m){ return mode === 'verbs' ? m.item[1] : [m.item[1]]; }
+function labelOf(m){ return mode === 'verbs' ? m.item[0] : m.item[0] + ' ' + m.item[1]; }
+
+function pickItem(){
+  var list = mode === 'verbs' ? VERBS : SOUNDS, tries = 0, it;
+  do { it = list[Math.floor(Math.random() * list.length)]; tries++; } while(tries < 30 && (used[it[mode === 'verbs' ? 0 : 1]] || meteors.some(function(m){ return m.item === it; })));
+  used[it[mode === 'verbs' ? 0 : 1]] = 1; if(Object.keys(used).length > list.length - 4) used = {};
+  return it;
+}
+function spawn(){
+  var m = {item:pickItem(), x:0.15 + Math.random() * 0.7, y:-0.08, v:(0.055 + Math.random() * 0.02) * speed, rot:Math.random() * 6, r:0};
+  meteors.push(m);
+}
+function boom(m, good){
+  var px = m.x * W, py = m.y * H;
+  for(var i = 0; i < 26; i++){ var a = Math.random() * 6.28, s = Math.random() * 3 + 1; parts.push({x:px, y:py, vx:Math.cos(a) * s, vy:Math.sin(a) * s, life:1, c:good ? (i % 2 ? '#ffcc66' : '#ff7ad9') : '#ff5c7a'}); }
+}
+
+/* ---------- loop ---------- */
+function frame(t){
+  if(!running) return;
+  var dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+  spawnT -= dt;
+  var maxOn = Math.min(3, 1 + Math.floor(hits / 6));
+  if(spawnT <= 0 && meteors.length < maxOn){ spawn(); spawnT = Math.max(1.6, 4 - hits * 0.08); }
+  speed = 1 + Math.min(1.2, hits * 0.035);
+  ctx.clearRect(0, 0, W, H);
+  stars.forEach(function(s){ s.y += s.s * dt * 3; if(s.y > 1) s.y = 0; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 6.28); ctx.fill(); });
+  // planet
+  var g = ctx.createRadialGradient(W / 2, H * 1.55, H * 0.3, W / 2, H * 1.55, H * 0.72); g.addColorStop(0, '#6b4bd6'); g.addColorStop(1, '#2a1d52');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, H * 1.55, H * 0.68, 0, 6.28); ctx.fill();
+  var ground = H * 0.9;
+  for(var i = meteors.length - 1; i >= 0; i--){
+    var m = meteors[i]; m.y += m.v * dt; m.rot += dt;
+    var x = m.x * W, y = m.y * H, rad = Math.max(30, Math.min(46, W * 0.1));
+    // tail
+    ctx.strokeStyle = 'rgba(255,180,90,.35)'; ctx.lineWidth = rad * 0.9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y - rad * 1.8); ctx.lineTo(x, y); ctx.stroke();
+    ctx.fillStyle = '#4a3a2e'; ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.28); ctx.fill();
+    ctx.fillStyle = '#5d4a3b'; ctx.beginPath(); ctx.arc(x - rad * .3, y - rad * .3, rad * .3, 0, 6.28); ctx.fill();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if(mode === 'sounds'){
+      ctx.font = Math.round(rad * 0.85) + 'px system-ui'; ctx.fillText(m.item[0], x, y - 4);
+      drawLabel(m.item[1], x, y + rad + 16);
+    } else {
+      drawLabel(m.item[0], x, y);
+    }
+    if(y > ground){ meteors.splice(i, 1); boom(m, false); lives--; combo = 1; missed.push(mode === 'verbs' ? m.item[0] + ' → ' + m.item[1][0] : m.item[1]); hud(); if(lives <= 0){ end(); return; } }
+  }
+  for(var j = parts.length - 1; j >= 0; j--){ var p = parts[j]; p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= dt * 1.6; if(p.life <= 0){ parts.splice(j, 1); continue; } ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, 4, 4); ctx.globalAlpha = 1; }
+  requestAnimationFrame(frame);
+}
+function drawLabel(t, x, y){
+  ctx.font = '800 ' + (W < 420 ? 18 : 21) + 'px Manrope, system-ui';
+  var w = ctx.measureText(t).width + 18;
+  ctx.fillStyle = 'rgba(11,14,26,.85)'; roundRect(x - w / 2, y - 15, w, 30, 15); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,204,102,.8)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillText(t, x, y + 1);
+}
+function roundRect(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function hud(){ $('score').textContent = score; $('lives').textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives)); $('combo').textContent = 'x' + combo; }
+
+/* ---------- answers ---------- */
+function tryWords(text){
+  var words = ' ' + norm(text) + ' ', hit = false;
+  // lowest meteor first
+  meteors.slice().sort(function(a, b){ return b.y - a.y; }).forEach(function(m){
+    if(hit) return;
+    if(answersOf(m).some(function(a){ return words.indexOf(' ' + norm(a) + ' ') > -1; })){
+      meteors.splice(meteors.indexOf(m), 1); boom(m, true); hits++; score += 10 * combo; combo = Math.min(5, combo + 1); hit = true; hud();
+    }
+  });
+  return hit;
+}
+
+/* ---------- speech recognition ---------- */
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false, handled = {};
+function micOn(){
+  if(!SR){ typeMode(true); $('heard').innerHTML = '<small>Voice isn\'t available in this browser — type the words instead.</small>'; return; }
+  rec = new SR(); rec.lang = 'en-GB'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3;
+  handled = {};
+  rec.onresult = function(e){
+    for(var i = e.resultIndex; i < e.results.length; i++){
+      var res = e.results[i], alts = [];
+      for(var a = 0; a < res.length; a++) alts.push(res[a].transcript);
+      $('heard').textContent = '“' + alts[0].trim() + '”';
+      // each new word is used once: remember how much of this result we already used
+      var key = i + ':' + norm(alts[0]).split(' ').length;
+      if(handled[key]) continue;
+      var tail = alts.map(function(t){ var w = norm(t).split(' '); return w.slice(-2).join(' '); }).join(' ');
+      if(tryWords(tail)) handled[key] = 1;
+      else if(res.isFinal){ combo = 1; hud(); }
+    }
+  };
+  rec.onerror = function(e){ if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){ listening = false; $('dot').classList.remove('on'); typeMode(true); $('heard').innerHTML = '<small>The microphone is blocked. Allow it in the browser, or type the words.</small>'; } };
+  rec.onend = function(){ if(running && listening){ try{ rec.start(); }catch(e){} } else $('dot').classList.remove('on'); };
+  try{ rec.start(); listening = true; $('dot').classList.add('on'); $('heard').innerHTML = '<small>Listening… say the words!</small>'; }catch(e){}
+}
+function micOff(){ listening = false; $('dot').classList.remove('on'); try{ rec && rec.stop(); }catch(e){} }
+function typeMode(on){ $('typebox').classList.toggle('on', on); if(on) setTimeout(function(){ $('typed').focus(); }, 50); }
+$('typeToggle').onclick = function(){ typeMode(!$('typebox').classList.contains('on')); };
+function fire(){ var v = $('typed').value; if(!v.trim()) return; if(!tryWords(v)){ combo = 1; hud(); } $('typed').value = ''; }
+$('typedGo').onclick = fire;
+$('typed').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); fire(); } });
+
+/* ---------- start / end ---------- */
+function start(m){
+  mode = m; meteors = []; parts = []; score = 0; lives = 3; combo = 1; hits = 0; spawnT = 0.8; last = 0; missed = []; used = {};
+  $('intro').style.display = 'none'; $('game').classList.add('on'); $('over').classList.remove('on');
+  resize(); hud(); running = true; requestAnimationFrame(frame); micOn();
+  try{ $('game').scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+}
+function end(){
+  running = false; micOff();
+  var xp = hits * 5;
+  $('oTitle').textContent = hits >= 15 ? '🏆 Amazing voice!' : hits >= 6 ? '🚀 Great job!' : 'Game over';
+  $('oText').textContent = hits + ' meteor' + (hits === 1 ? '' : 's') + ' destroyed · ' + score + ' points' + (xp ? ' · +' + xp + ' XP' : '');
+  $('oMissed').innerHTML = missed.length ? 'Practise these: <b>' + missed.slice(-5).map(function(t){ return t.replace(/</g, '&lt;'); }).join('</b>, <b>') + '</b>' : '';
+  $('over').classList.add('on');
+  if(xp > 0 && window.IOW) IOW.postScore('Say It', xp, {correct:hits, wrong:3 - lives, unit:mode});
+}
+function choose(m){ if(window.IOW) IOW.ensureIdentity(function(){ start(m); }); else start(m); }
+document.querySelectorAll('.mode').forEach(function(b){ b.onclick = function(){ choose(b.dataset.mode); }; });
+$('again').onclick = function(){ start(mode); };
+$('menu').onclick = function(){ $('game').classList.remove('on'); $('intro').style.display = ''; };
+$('quit').onclick = function(){ if(running){ lives = 0; end(); } };
+document.addEventListener('visibilitychange', function(){ if(document.hidden && running){ lives = 0; end(); } });
+if(!SR) $('micNote').innerHTML = '⌨️ This browser can\'t listen to your voice, so you\'ll type the words instead. For the full voice game, open this page in Chrome on Android or a computer.';
+window.__sayit = {tryWords:tryWords, state:function(){ return {meteors:meteors.map(function(m){ return labelOf(m); }), hits:hits, score:score, lives:lives}; }};
+})();
+</script>
+<script src="helper-bot.js" defer></script>
+<script src="theme-switcher.js"></script>
+</body>
+</html>
